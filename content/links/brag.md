@@ -42,15 +42,15 @@ draft = false
 - {{< scorecard owner="chicks-net" repo="www-chicks-net" >}}
 - {{< scorecard owner="chicks-net" repo="homebrew-freelawproject" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="megamap" codecov="true" >}}
+- {{< scorecard owner="chicks-net" repo="pixel_traffic_sikuli" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="check-s3-file-age" >}}
 - {{< scorecard owner="chicks-net" repo="aws-iam-rotate" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="google-plus-posts-dumper" codecov="true" >}}
-- {{< scorecard owner="chicks-net" repo="pixel_traffic_sikuli" codecov="true" >}}
 
 ### fini-net
 
 - {{< scorecard owner="fini-net" repo="gh-observer" codecov="true" >}}
-- {{< scorecard owner="fini-net" repo="fini-infra" codecov="true" >}}
+- {{< scorecard owner="fini-net" repo="fini-infra" >}}
 - {{< scorecard owner="fini-net" repo="template-repo" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="gh-amp" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="datadog-service-analyzer" >}}
