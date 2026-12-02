@@ -6,7 +6,7 @@ description = 'The Good, the Bad, and the Ugly from the trenches with AI'
 cover.image = '/posts/2026-04-18-8-months-with-AI.webp'
 cover.hidden = false
 keywords = ["ai", "claude", "copilot", "opencode", "hallucinations", "infrastructure-as-code", "productivity"]
-tags = ["business", "cloud", "free-software", "github", "habits", "programming"]
+tags = ["artificial-intelligence","business", "cloud", "free-software", "github", "habits", "programming"]
 ShowToc = true
 +++
 

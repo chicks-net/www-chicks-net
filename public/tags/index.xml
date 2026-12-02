@@ -14,17 +14,17 @@
     <lastBuildDate>Sun, 29 Nov 2026 12:00:00 -0800</lastBuildDate>
     <atom:link href="https://www.chicks.net/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Artificial-Intelligence</title>
+      <link>https://www.chicks.net/tags/artificial-intelligence/</link>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
+      <guid>https://www.chicks.net/tags/artificial-intelligence/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Free-Software</title>
       <link>https://www.chicks.net/tags/free-software/</link>
       <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
       <guid>https://www.chicks.net/tags/free-software/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Linux</title>
-      <link>https://www.chicks.net/tags/linux/</link>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
-      <guid>https://www.chicks.net/tags/linux/</guid>
       <description></description>
     </item>
     <item>
@@ -74,6 +74,13 @@
       <link>https://www.chicks.net/tags/habits/</link>
       <pubDate>Fri, 31 Jul 2026 16:04:15 -0400</pubDate>
       <guid>https://www.chicks.net/tags/habits/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Linux</title>
+      <link>https://www.chicks.net/tags/linux/</link>
+      <pubDate>Fri, 05 Jun 2026 21:05:12 -0400</pubDate>
+      <guid>https://www.chicks.net/tags/linux/</guid>
       <description></description>
     </item>
     <item>

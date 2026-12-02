@@ -5,8 +5,8 @@ draft = false
 # description = ''
 # cover.image = '/posts/'
 cover.hidden = true
-keywords = ["artificial-intelligence", "craft", "assembler", "punchcards"]  
-tags = ["free-software", "linux", "programming"]
+keywords = ["craft", "assembler", "punchcards"]
+tags = ["free-software", "artificial-intelligence", "programming"]
 ShowToc = true
 +++
 
@@ -17,7 +17,7 @@ worse at reviewing it”](https://cekrem.github.io/posts/if-you-stop-writing-cod
 by Christian Ekrem.  Most of the conclusions are reasonable.  Quotes such as
 “the moment you stop practicing solving problems is the moment you stop getting
 better at it” seem unarguable to me.  I hate it when an argument boils down to
-how we define the terms, but alot hinges on which problems you’re interested in
+how we define the terms, but a lot hinges on which problems you’re interested in
 solving.  Mr. Ekrem’s perspective, shared by many other practitioners in the
 field, is that the code is the problem we are trying to solve.  I think that’s
 the wrong definition.  This becomes more obvious if we look back through
@@ -48,7 +48,7 @@ how code works…”.  This sounds nice, but it is just as easy to say that we
 should aspire to be proficient in assembler to understand how our code is going
 to be executed on the CPU.  For most folks, they’re going to squish up their
 face in disgust at the thought.  They’d prefer to go to the dentist before
-learning  assembler.
+learning assembler.
 
 Despite whatever our aspirations might be, few of us have the time and
 motivation to work at the level of assembly.  Even if I can still read some
@@ -58,7 +58,7 @@ take care of that efficiently enough.  Another example of something that sounds
 great, but doesn’t matter in practice is computer science’s O() notation.
 Despite all of the computer science folks worshipping the O() notation, I can’t
 remember a single time in my career that it has mattered.  Unless you’re
-interviewing at google, all of that computer science stuff has been baked into
+interviewing at Google, all of that computer science stuff has been baked into
 your language and libraries.  You’re focused on building on top of that.
 
 ## Meta all the way down
@@ -113,5 +113,7 @@ you had.
 
 ## Meta
 
+- First draft was written without AI assistance.  I took suggestions from
+  [Claude during the PR](https://github.com/chicks-net/www-chicks-net/pull/486)
+  for this post.
 - I will cross-post this on Linked-in and DevTo.
-- First draft was written without AI assistance.

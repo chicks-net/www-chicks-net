@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Artificial-Intelligence on Christopher Hicks</title>
+    <link>https://www.chicks.net/tags/artificial-intelligence/</link>
+    <description>Recent content in Artificial-Intelligence on Christopher Hicks</description>
+    <image>
+      <title>Christopher Hicks</title>
+      <url>https://www.chicks.net/chicks/chicks_wedding01.jpg</url>
+      <link>https://www.chicks.net/chicks/chicks_wedding01.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 -0800</lastBuildDate>
+    <atom:link href="https://www.chicks.net/tags/artificial-intelligence/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The death of software as a craft</title>
+      <link>https://www.chicks.net/posts/2026-11-29-death-of-software-as-a-craft/</link>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
+      <guid>https://www.chicks.net/posts/2026-11-29-death-of-software-as-a-craft/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;I recently read a blog post entitled &lt;a href=&#34;https://cekrem.github.io/posts/if-you-stop-writing-code-you-also-get-worse-at-reviewing-it/&#34;&gt;“If you stop writing code, you also get
+worse at reviewing it”&lt;/a&gt;
+by Christian Ekrem.  Most of the conclusions are reasonable.  Quotes such as
+“the moment you stop practicing solving problems is the moment you stop getting
+better at it” seem unarguable to me.  I hate it when an argument boils down to
+how we define the terms, but a lot hinges on which problems you’re interested in
+solving.  Mr. Ekrem’s perspective, shared by many other practitioners in the
+field, is that the code is the problem we are trying to solve.  I think that’s
+the wrong definition.  This becomes more obvious if we look back through
+history.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>My first 8 months with AI</title>
+      <link>https://www.chicks.net/posts/2026-04-18-8-months-with-ai/</link>
+      <pubDate>Sat, 18 Apr 2026 13:17:25 -0700</pubDate>
+      <guid>https://www.chicks.net/posts/2026-04-18-8-months-with-ai/</guid>
+      <description>The Good, the Bad, and the Ugly from the trenches with AI</description>
+    </item>
+  </channel>
+</rss>

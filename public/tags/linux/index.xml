@@ -11,25 +11,8 @@
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 -0800</lastBuildDate>
+    <lastBuildDate>Fri, 05 Jun 2026 21:05:12 -0400</lastBuildDate>
     <atom:link href="https://www.chicks.net/tags/linux/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>The death of software as a craft</title>
-      <link>https://www.chicks.net/posts/2026-11-29-death-of-software-as-a-craft/</link>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
-      <guid>https://www.chicks.net/posts/2026-11-29-death-of-software-as-a-craft/</guid>
-      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
-&lt;p&gt;I recently read a blog post entitled &lt;a href=&#34;https://cekrem.github.io/posts/if-you-stop-writing-code-you-also-get-worse-at-reviewing-it/&#34;&gt;“If you stop writing code, you also get
-worse at reviewing it”&lt;/a&gt;
-by Christian Ekrem.  Most of the conclusions are reasonable.  Quotes such as
-“the moment you stop practicing solving problems is the moment you stop getting
-better at it” seem unarguable to me.  I hate it when an argument boils down to
-how we define the terms, but alot hinges on which problems you’re interested in
-solving.  Mr. Ekrem’s perspective, shared by many other practitioners in the
-field, is that the code is the problem we are trying to solve.  I think that’s
-the wrong definition.  This becomes more obvious if we look back through
-history.&lt;/p&gt;</description>
-    </item>
     <item>
       <title>Shell Programming Best Practices</title>
       <link>https://www.chicks.net/posts/2026-06-06-shell-programming-best-practices/</link>

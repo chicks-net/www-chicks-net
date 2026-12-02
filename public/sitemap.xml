@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.chicks.net/tags/free-software/</loc>
+    <loc>https://www.chicks.net/tags/artificial-intelligence/</loc>
     <lastmod>2026-11-29T12:00:00-08:00</lastmod>
   </url><url>
-    <loc>https://www.chicks.net/tags/linux/</loc>
+    <loc>https://www.chicks.net/tags/free-software/</loc>
     <lastmod>2026-11-29T12:00:00-08:00</lastmod>
   </url><url>
     <loc>https://www.chicks.net/posts/</loc>
@@ -67,6 +67,9 @@
   </url><url>
     <loc>https://www.chicks.net/posts/2026-06-30-github-recap-2026-06/</loc>
     <lastmod>2026-06-30T12:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.chicks.net/tags/linux/</loc>
+    <lastmod>2026-06-05T21:05:12-04:00</lastmod>
   </url><url>
     <loc>https://www.chicks.net/posts/2026-06-06-shell-programming-best-practices/</loc>
     <lastmod>2026-06-05T21:05:12-04:00</lastmod>
