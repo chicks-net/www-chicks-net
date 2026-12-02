@@ -2,10 +2,10 @@
 title = 'The death of software as a craft'
 date = 2026-11-29T12:00:00-08:00
 draft = false
-# description = ''
+description = 'Software has always moved up a level of abstraction — punchcards, assembly, compilers, the cloud. AI is just the next step, and the craft moves with it.'
 # cover.image = '/posts/'
 cover.hidden = true
-keywords = ["craft", "assembler", "punchcards"]
+keywords = ["craft", "assembly", "punchcards"]
 tags = ["free-software", "artificial-intelligence", "programming"]
 ShowToc = true
 +++
@@ -25,34 +25,34 @@ history.
 
 ## Assembly, anyone?
 
-I remember one of my earliest questions when we got to talk to folks from
-Anthropic is how good was it at coding Rust.  It turns out that it is fine with
-it, but then we move our assumption to believing that Assembler or Fortran
-would be too obscure for it.  I just spoke to someone last week that has been
-using AI to write firmware — in assembler.  Firmware is fun because you’re
-dealing with minute details of how a device works, often with real time
-constraints.  This seems like the sort of thing that would require a thoughtful
-fine craftsperson to build.  Well, this guy writing assembler with AI says that
-it shortened their product development cycle by months.  They were able to
-iterate on the hardware without worrying about how much rewrite that would
-cause in the firmware.  So, what’s left for humans to code?  Space hardware?
-SpaceX is probably using AI heavily in their software development already.
+I remember one of my earliest questions when the infrastructure team at Tubi
+got to talk to folks from Anthropic: how good was it at coding Rust.  It turns
+out that it is fine with it, but we then assumed assembly or Fortran would be
+too obscure for it.  I just spoke to someone last week that has been using AI
+to write firmware — in assembly.  Firmware is fun because you’re dealing with
+minute details of how a device works, often with real time constraints.  This
+seems like the sort of thing that would require a thoughtful fine craftsperson
+to build.  Well, this developer writing assembly with AI says that it shortened
+their product development cycle by months.  They were able to iterate on the
+hardware without worrying about how much rewrite that would cause in the
+firmware.  So, what’s left for humans to code?  Space hardware?  SpaceX is
+probably using AI heavily in their software development already.
 
-Assembler also highlights another aspect of this idea of software as a craft:
-who do you know that is coding in assembler?  Have you ever met someone that
+Assembly also highlights another aspect of this idea of software as a craft:
+who do you know that is coding in assembly?  Have you ever met someone that
 was actively doing so outside of taking a class?  My guess is that the answer
 is no or that you’ve only met one or two of these folks in decades of working
-in the computer business.  Why didn’t you or they go learn assembler?  Mr.
+in the computer business.  Why didn’t you or they go learn assembly?  Mr.
 Ekrem encourages us that “we should aspire to be proficient in understanding
 how code works…”.  This sounds nice, but it is just as easy to say that we
-should aspire to be proficient in assembler to understand how our code is going
+should aspire to be proficient in assembly to understand how our code is going
 to be executed on the CPU.  For most folks, they’re going to squish up their
 face in disgust at the thought.  They’d prefer to go to the dentist before
-learning assembler.
+learning assembly.
 
 Despite whatever our aspirations might be, few of us have the time and
 motivation to work at the level of assembly.  Even if I can still read some
-assembler code, I can’t imagine ever wanting to actively develop with it.
+assembly code, I can’t imagine ever wanting to actively develop with it.
 There’s no reason to do so when we have compilers and interpreters that can
 take care of that efficiently enough.  Another example of something that sounds
 great, but doesn’t matter in practice is computer science’s O() notation.
@@ -87,7 +87,7 @@ shipping it in laptops.)
 
 ## Don’t cry for the code
 
-When assembler went out of vogue in the 1970s the old timers grumbled about
+When assembly went out of vogue in the 1980s the old timers grumbled about
 what was being lost.  And on some levels they were absolutely right - we lost
 a whole set of knowledge and skills because it was no longer a job that anybody
 would hire you for.  When punchcards went away there was much less sadness and
@@ -96,7 +96,7 @@ useful and critical turned into something only seen at your local computer
 history museum.  When the cloud replaced data centers I was rather
 disappointed, but accepting that we were moving up a level of abstraction was
 necessary for my continued employability and to keep learning at the forefront
-of the field.  Fighting against it longer would have been a losing battle and a
+of the field.  Fighting it any longer would have been a losing battle and a
 waste of my time.
 
 Time and time again we move up a level of abstraction.  Time and time again
