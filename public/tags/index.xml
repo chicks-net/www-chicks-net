@@ -11,27 +11,41 @@
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 -0800</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://www.chicks.net/tags/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Artificial-Intelligence</title>
-      <link>https://www.chicks.net/tags/artificial-intelligence/</link>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
-      <guid>https://www.chicks.net/tags/artificial-intelligence/</guid>
-      <description></description>
-    </item>
     <item>
       <title>Free-Software</title>
       <link>https://www.chicks.net/tags/free-software/</link>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
       <guid>https://www.chicks.net/tags/free-software/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Github</title>
+      <link>https://www.chicks.net/tags/github/</link>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>https://www.chicks.net/tags/github/</guid>
       <description></description>
     </item>
     <item>
       <title>Programming</title>
       <link>https://www.chicks.net/tags/programming/</link>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
       <guid>https://www.chicks.net/tags/programming/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Release-Engineering</title>
+      <link>https://www.chicks.net/tags/release-engineering/</link>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
+      <guid>https://www.chicks.net/tags/release-engineering/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Artificial-Intelligence</title>
+      <link>https://www.chicks.net/tags/artificial-intelligence/</link>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
+      <guid>https://www.chicks.net/tags/artificial-intelligence/</guid>
       <description></description>
     </item>
     <item>
@@ -46,20 +60,6 @@
       <link>https://www.chicks.net/tags/gaming/</link>
       <pubDate>Sat, 07 Nov 2026 11:36:40 -0800</pubDate>
       <guid>https://www.chicks.net/tags/gaming/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Github</title>
-      <link>https://www.chicks.net/tags/github/</link>
-      <pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
-      <guid>https://www.chicks.net/tags/github/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Release-Engineering</title>
-      <link>https://www.chicks.net/tags/release-engineering/</link>
-      <pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
-      <guid>https://www.chicks.net/tags/release-engineering/</guid>
       <description></description>
     </item>
     <item>

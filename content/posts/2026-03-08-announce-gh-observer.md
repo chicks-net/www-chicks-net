@@ -171,7 +171,7 @@ bug, please do tell me so we can fix it rather than quietly suffering.*
 
 ## Embedded Metadata
 
-These are times where it seems good to be explicit about our choices about and
+These are times where it seems good to be explicit about our choices and
 usage of AI (Artificial Intelligence). Plus any links to cross-posts I do.
 
 - I tried Claude and OpenCode for writing drafts for this.  Claude was much
