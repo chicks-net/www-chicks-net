@@ -44,7 +44,11 @@ iconHeight = 32
 enabled = true
 title = "Christopher Hicks"
 subtitle = "home on the web"
-imageUrl = "/chicks/chicks_wedding01.jpg"
+# Optimized WebP derivative of /chicks/chicks_wedding01.jpg (57KB vs 375KB,
+# same 716x724 dimensions) — the homepage LCP element. The original JPEG
+# stays for og:image/twitter:image references. Width/height match the
+# derivative's intrinsic size; regenerate together if the source changes.
+imageUrl = "/chicks/chicks_wedding01-profile.webp"
 imageTitle = "Wedding picture of Christopher Hicks by Julie"
 imageWidth = 716
 imageHeight = 724
