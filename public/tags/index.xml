@@ -11,8 +11,29 @@
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 07 Nov 2026 11:36:40 -0800</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 -0800</lastBuildDate>
     <atom:link href="https://www.chicks.net/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Artificial-Intelligence</title>
+      <link>https://www.chicks.net/tags/artificial-intelligence/</link>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
+      <guid>https://www.chicks.net/tags/artificial-intelligence/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Free-Software</title>
+      <link>https://www.chicks.net/tags/free-software/</link>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
+      <guid>https://www.chicks.net/tags/free-software/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Programming</title>
+      <link>https://www.chicks.net/tags/programming/</link>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 -0800</pubDate>
+      <guid>https://www.chicks.net/tags/programming/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Community</title>
       <link>https://www.chicks.net/tags/community/</link>
@@ -25,20 +46,6 @@
       <link>https://www.chicks.net/tags/gaming/</link>
       <pubDate>Sat, 07 Nov 2026 11:36:40 -0800</pubDate>
       <guid>https://www.chicks.net/tags/gaming/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Programming</title>
-      <link>https://www.chicks.net/tags/programming/</link>
-      <pubDate>Sat, 07 Nov 2026 11:36:40 -0800</pubDate>
-      <guid>https://www.chicks.net/tags/programming/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Free-Software</title>
-      <link>https://www.chicks.net/tags/free-software/</link>
-      <pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
-      <guid>https://www.chicks.net/tags/free-software/</guid>
       <description></description>
     </item>
     <item>
