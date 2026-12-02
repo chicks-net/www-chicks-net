@@ -111,7 +111,7 @@ convention at the bottom of posts like the gh-observer announcement:
 ```markdown
 ## Embedded Metadata
 
-These are times where it seems good to be explicit about our choices about and
+These are times where it seems good to be explicit about our choices and
 usage of AI (Artificial Intelligence). Plus any links to cross-posts I do.
 
 - This post was drafted by <model> in <harness> using the `gh-recap` skill;
