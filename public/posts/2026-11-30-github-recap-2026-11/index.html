@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases | Christopher Hicks</title>
+<meta name="keywords" content="github, monthly-recap, codecov, lego">
+<meta name="description" content="One hundred ninety-nine pull requests, fifteen releases, a brand-new LEGO tools repo, and coverage pipelines in thirteen repos — November kept me and the robots busy.">
+<meta name="author" content="Christopher Hicks">
+<link rel="canonical" href="https://www.chicks.net/posts/2026-11-30-github-recap-2026-11/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.f73c109eaac040e5effc19179483640d92b0be78011cd9c1de1163bc828b209e.css" integrity="sha256-9zwQnqrAQOXv/BkXlINkDZKwvngBHNnB3hFjvIKLIJ4=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.chicks.net/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.chicks.net/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.chicks.net/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://www.chicks.net/apple-touch-icon.png">
+<link rel="mask-icon" href="https://www.chicks.net/safari-pinned-tab.svg">
+<meta name="theme-color" content="#a903fc">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.chicks.net/posts/2026-11-30-github-recap-2026-11/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://www.chicks.net/posts/2026-11-30-github-recap-2026-11/">
+<meta property="og:logo" content="https://www.chicks.net/favicon-32x32.png">
+  <meta property="og:site_name" content="Christopher Hicks">
+  <meta property="og:title" content="November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases">
+  <meta property="og:description" content="One hundred ninety-nine pull requests, fifteen releases, a brand-new LEGO tools repo, and coverage pipelines in thirteen repos — November kept me and the robots busy.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-11-30T12:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-30T12:00:00+00:00">
+    <meta property="article:tag" content="Free-Software">
+    <meta property="article:tag" content="Github">
+    <meta property="article:tag" content="Programming">
+    <meta property="article:tag" content="Release-Engineering">
+      <meta property="og:image" content="https://www.chicks.net/chicks/chicks_wedding01.jpg">
+      <meta property="og:image:secure_url" content="https://www.chicks.net/chicks/chicks_wedding01.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.chicks.net/chicks/chicks_wedding01.jpg">
+  <meta name="twitter:title" content="November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases">
+  <meta name="twitter:description" content="One hundred ninety-nine pull requests, fifteen releases, a brand-new LEGO tools repo, and coverage pipelines in thirteen repos — November kept me and the robots busy.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://www.chicks.net/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases",
+      "item": "https://www.chicks.net/posts/2026-11-30-github-recap-2026-11/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases",
+  "name": "November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases",
+  "description": "One hundred ninety-nine pull requests, fifteen releases, a brand-new LEGO tools repo, and coverage pipelines in thirteen repos — November kept me and the robots busy.",
+  "keywords": [
+    "github", "monthly-recap", "codecov", "lego"
+  ],
+  "articleBody": "Some months have a theme and some months are just weather. November had a theme: measurement. Test-coverage pipelines with OIDC-authenticated Codecov uploads landed in thirteen repos, a brand-new LEGO-tools repo went from git init to first release in two days, and fifteen tags went out across eleven repos. My favorite PR of the month taught a Perl script from early 2014 what a unit test is, which is either career growth or a very late apology.\nThis is another in the series of monthly recaps of my public GitHub activity, numbers first with the stories behind the interesting bits. The previous installment covered October 2026, gh-observer’s seven-release victory lap. November belonged to the new kid on the block and the coverage crusade.\nBy the Numbers Metric Count Pull requests opened 199 … merged 196 … closed without merging 3 … still open 0 Issues opened (per my GitHub profile) 23 Commits (per my GitHub profile) 197 PR reviews given (per my GitHub profile) 258 Repos touched (per my GitHub profile) 26 Releases published 15 Bot-filed data updates 32 One hundred ninety-nine PRs and a completely clean queue at month’s end — 196 merged, 3 closed, none left dangling. The robots filed 32 of those on their own, the daily “Update GitHub data” paperwork from data-curated, and this month even the rejects tell a story: two of the three closed-without-merging PRs (#620 and #621) were the robots’ own data-update runs from November 2, both filed and both closed — the updater raced itself and lost twice. The third (gh-observer #567) was a go-modules update that later module updates overtook. Quality control cuts both ways, and I’m choosing to be proud of that.\nThe usual caveat on the profile rows: 31 of the contributions behind them are private-restricted, so the PR rows are the real public census and the profile rows are an upper bound. I left 258 PR reviews, up from October’s 205 — supervising the fleet’s homework keeps escalating. The busiest repos were template-repo (23 PRs), this very website (21), data-curated (18 human PRs on top of its 32 robot-filed ones), then the brand-new chicks-bricks and gh-observer at 16 each, with 25 of my own repos touched plus a couple upstream.\nElsewhere Four PRs landed in repos I don’t own this month, three of them back in DNSControl/dnscontrol, the DNS-as-code project that keeps absorbing my infrastructure habits.\nThe big one was #5075, and it’s the month’s best review story precisely because the reviewer was human. The PR reworks the generated provider feature matrix in the docs: instead of one emoji column per record type, each provider now gets compact “Supported” and “Unsupported” cells, with AUTODNSSEC moved to the Provider API table where it always belonged. That meant regenerating the whole provider reference: 1,498 additions, 2,703 deletions, six commits. Maintainer @TomOnTime asked for a bullet list instead of a table (done), offered three more suggestions plus backticks (done), flagged a merge conflict that bin/generate.sh fixed as advertised, and asked one real question about filtered feature types that turned into a bug fix. A week after I opened it, he asked “Ready for me to merge?”, I said yes, and the reply was “YAY!” — the best review comment of the month, and I say that as someone whose reviewers are usually robots.\nAlongside it, #5134 added GitHub-native build attestations to the release process and documented how to verify them, picking up where October’s cosign signing work left off, and #5126 corrected a stale download-artifact pin comment — a one-liner, but those comments are documentation too.\nAnd the smallest PR with the biggest bragging rights: awesome-go #6846 added ctm to the Hardware section of awesome-go. ctm is officially awesome now, and no one can take that away from me.\nReleases Shipped Fifteen releases across eleven repos. The highlights:\nchicks-bricks v0.1.0 The newest repo in the fleet, fini-net/chicks-bricks — LEGO-related tools, data, and MOCs — was created November 15 and shipped v0.1.0 on November 17. In Perl, naturally, because some of us never left the good parts of 1998. The release carries two tools: part-colors (which colors is a set of parts available in?) and brick-labels (which of Tom Alphin’s LEGO Brick Labels cover your parts?), plus a perlcritic workflow, scorecard badges, and the legally advisable LEGO trademark acknowledgment.\ntemplate-repo v2.1 through v2.3 Three releases in eleven days for the vendored just machinery that runs every PR in the fleet. v2.1 (November 2) rolled up the whole gh-process v10.0 → v11.0 arc — repo-toml stub sandboxing, binary-artifact media splits, the compliance suite, and “release confirms before going backwards.” v2.2 (November 13) added the signed-release workflow (cosign, SBOM, attestations, SLSA provenance) to the template itself, and v2.3 (the same day) fixed checksums.txt to record bare basenames so sha256sum -c actually works. Every “gh-process vX.Y” line in this post shipped through here first.\nctm v0.3.1, still on tap ctm v0.3.1 (November 13) pushed test coverage to 96.9% by covering error paths and exit codes, and the release notes include the usual keyless-cosign verification instructions for the binaries. homebrew-chicks v1.2 (November 21) rolled the v0.3.1 formula into the tap, inlined some single-use methods per a new Homebrew cop, and picked up GitHub-native build attestations of its own.\ngh-observer v4.4.1 gh-observer v4.4.1 (November 11) turned Copilot review detection off by default, started sorting running jobs by their historical average duration, made gitleaks skip bot PRs, and landed the run()-guard test suite from the notable PR below.\ngh-amp v0.6 gh-amp v0.6 (November 23) renders draft PR numbers in grey, falls back to the full check rollup when the required lens is unavailable, and added a signed release workflow with dual provenance.\ndata-curated v1.5 data-curated v1.5 (November 7) is the cumulative rollup: github-update fixes (apt caching to survive Azure mirror stalls, duplicate-run guards), STRICT SQLite tables for the us-states and us-cities datasets, and the music pipeline — Spotify playlists downloaded, Liked Songs lyrics fetched from LRCLIB into SQLite, lyric languages detected. The month kept going after the tag, too: YouTube audio extraction for loading onto Tonies and an “All Liked Music Videos” playlist are merged and waiting for v1.6.\nwww-chicks-net v2026.11 and v2026.12 This site shipped twice. v2026.11 (November 12) carried the Joker Economy post — fourteen years of National Mah Jongg League card stats — plus an MIT license, StepSecurity hardening, and signed releases with cosign and SLSA provenance. v2026.12 (November 21) added a CODEOWNERS file and a lighthouse badge I am entirely too pleased with. The post you’re reading rides on that machinery.\nThe maintenance fleet fini-infra v4.6 (November 21) added CODEOWNERS, migrated actionlint to the official download script, and got the full badge treatment (SLSA, CI, license, OpenTofu, renovate). fini-coredns-example v1.5 (November 29) implemented codecov “for the golang” amid the usual dependabot tide. chicks-home v42.7 and v42.8 (November 2 and 19) kept the dotfiles and agent configs honest. Nobody writes folk songs about this layer, but the lights stayed on.\nNotable Pull Requests chicks-bricks #8: brick-labels Three thousand and sixty additions answering a very specific question: which of Tom Alphin’s LEGO Brick Labels cover your parts? Four rounds of Claude review, each answered point by point — 385 hermetic tests after round one, 400 after round two, 433 after three, and 436 plus a 17-for-17 live smoke check after four. The repo was days old. This is what happens when a hobby acquires infrastructure.\ntemplate-repo #428: gh-process v10.2 The month’s most-reviewed PR: 862 additions, eleven commits, and five named review rounds (“Round 5 response” is right there in the thread). It sandboxes the repo-toml stub into a tempdir with a repo_toml_check sentinel so a compliance check can’t silently scribble on the repo. My favorite exchange was the reviewer’s -P versus cwd precedence claim getting “verified, then pinned” with an empirical test. Trust, but instrument.\nwww-chicks-net #470: pin verify-release attestation checks Only 75 additions, but four rounds of review for a PR this size says something about the stakes. verify-release now pins gh attestation verify to the release workflow’s signer identity, refuses to run on gh older than 2.68, and documents why SBOM verification is deliberately out of scope. Supply-chain work is mostly being precise about what you’re not checking.\ngh-observer #587: tests for main.go run() guards 841 additions and exactly one deletion — a pure test PR (plus a go.mod toolchain bump, as the reviewer was careful to note) covering run()’s early-return guards, run snapshots, and repo auto-detect. Three rounds of review, and a force-push near the end to get Signed-off-by on every commit when two checks went red. Test-only PRs are the vegetables of the month, and I ate them.\nmegamap #44: a modulino is born megamap is a MegaRAID drive-mapping Perl script from early 2014 that served faithfully and never once asked for a unit test. That changed: 558 additions and 124 deletions later it’s a proper modulino (main() unless caller;) with an extracted module, a test suite, and a Codecov pipeline with OIDC. Two rounds of review, then green CI end to end. Nearly thirteen years is not too late to write tests, and I have the badge to prove it.\nHonorable mention to template-repo #476, the gh-process v11.6 recipe — just coverage plus Codecov OIDC upload, 424 additions, three review rounds — that turned the coverage crusade into a copy-paste operation for the rest of the fleet.\nEmbedded Metadata These are times where it seems good to be explicit about our choices about and usage of AI (Artificial Intelligence). Plus any links to cross-posts I do.\nThis post was drafted by GLM-5.3 in OpenCode using the gh-recap skill; the numbers came straight from GitHub’s API via the gh CLI on 2026-12-01. Review-cycle counts come from the actual PR comment threads, bots included, warts and all. The PR carrying this post gets code-reviewed in CI by Claude Code — robots reviewing robots, which felt thematically correct. The draft was reviewed and edited by me before publishing. The opinions, jokes, and any errors are mine. ",
+  "wordCount" : "1661",
+  "inLanguage": "en",
+  "image": "https://www.chicks.net/chicks/chicks_wedding01.jpg","datePublished": "2026-11-30T12:00:00Z",
+  "dateModified": "2026-11-30T12:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Christopher Hicks"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.chicks.net/posts/2026-11-30-github-recap-2026-11/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Christopher Hicks",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.chicks.net/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://www.chicks.net/" accesskey="h" title="Chicks.Net (Alt + H)">
+                <img src="https://www.chicks.net/favicon-48x48.png" alt=""
+                    height="32">Chicks.Net</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.chicks.net/intro" title="Intro">
+                    <span>Intro</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.chicks.net/posts" title="Posts">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.chicks.net/links" title="Links">
+                    <span>Links</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.chicks.net/reference" title="Reference">
+                    <span>Reference</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.chicks.net/archives" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">Posts</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases
+    </h1>
+    <div class="post-description">
+      One hundred ninety-nine pull requests, fifteen releases, a brand-new LEGO tools repo, and coverage pipelines in thirteen repos — November kept me and the robots busy.
+    </div>
+    <div class="post-meta">
+
+<span title='2026-11-30T12:00:00+00:00'>November 30, 2026</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>1661 words</span>&nbsp;·&nbsp;<span>Christopher Hicks</span>&nbsp;|&nbsp;<span>
+        <a href="https://github.com/chicks-net/www-chicks-net/tree/main/content/posts/2026-11-30-github-recap-2026-11.md" rel="noopener noreferrer edit" target="_blank">Suggest Changes</a>
+    </span>
+
+</div>
+  </header> <details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#by-the-numbers">By the Numbers</a></li>
+    <li><a href="#elsewhere">Elsewhere</a></li>
+    <li><a href="#releases-shipped">Releases Shipped</a>
+      <ul>
+        <li><a href="#chicks-bricks-v010">chicks-bricks v0.1.0</a></li>
+        <li><a href="#template-repo-v21-through-v23">template-repo v2.1 through v2.3</a></li>
+        <li><a href="#ctm-v031-still-on-tap">ctm v0.3.1, still on tap</a></li>
+        <li><a href="#gh-observer-v441">gh-observer v4.4.1</a></li>
+        <li><a href="#gh-amp-v06">gh-amp v0.6</a></li>
+        <li><a href="#data-curated-v15">data-curated v1.5</a></li>
+        <li><a href="#www-chicks-net-v202611-and-v202612">www-chicks-net v2026.11 and v2026.12</a></li>
+        <li><a href="#the-maintenance-fleet">The maintenance fleet</a></li>
+      </ul>
+    </li>
+    <li><a href="#notable-pull-requests">Notable Pull Requests</a>
+      <ul>
+        <li><a href="#chicks-bricks-8-brick-labels">chicks-bricks #8: brick-labels</a></li>
+        <li><a href="#template-repo-428-gh-process-v102">template-repo #428: gh-process v10.2</a></li>
+        <li><a href="#www-chicks-net-470-pin-verify-release-attestation-checks">www-chicks-net #470: pin verify-release attestation checks</a></li>
+        <li><a href="#gh-observer-587-tests-for-maingo-run-guards">gh-observer #587: tests for main.go run() guards</a></li>
+        <li><a href="#megamap-44-a-modulino-is-born">megamap #44: a modulino is born</a></li>
+      </ul>
+    </li>
+    <li><a href="#embedded-metadata">Embedded Metadata</a></li>
+  </ul>
+</nav>
+    </div>
+</details>
+
+  <div class="post-content md-content"><p>Some months have a theme and some months are just weather. November had a
+theme: measurement. Test-coverage pipelines with OIDC-authenticated Codecov
+uploads landed in thirteen repos, a brand-new LEGO-tools repo went from
+<code>git init</code> to first release in two days, and fifteen tags went out across
+eleven repos. My favorite PR of the month taught a Perl script from early
+2014 what a unit test is, which is either career growth or a very late
+apology.</p>
+<p>This is another in the series of monthly recaps of my public GitHub activity,
+numbers first with the stories behind the interesting bits. The previous
+installment covered
+<a href="/posts/2026-10-31-github-recap-2026-10/">October 2026</a>, gh-observer&rsquo;s
+seven-release victory lap. November belonged to the new kid on the block and
+the coverage crusade.</p>
+<h2 id="by-the-numbers">By the Numbers<a hidden class="anchor" aria-hidden="true" href="#by-the-numbers">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th>Count</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Pull requests opened</td>
+					<td>199</td>
+			</tr>
+			<tr>
+					<td>&hellip; merged</td>
+					<td>196</td>
+			</tr>
+			<tr>
+					<td>&hellip; closed without merging</td>
+					<td>3</td>
+			</tr>
+			<tr>
+					<td>&hellip; still open</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>Issues opened (per my GitHub profile)</td>
+					<td>23</td>
+			</tr>
+			<tr>
+					<td>Commits (per my GitHub profile)</td>
+					<td>197</td>
+			</tr>
+			<tr>
+					<td>PR reviews given (per my GitHub profile)</td>
+					<td>258</td>
+			</tr>
+			<tr>
+					<td>Repos touched (per my GitHub profile)</td>
+					<td>26</td>
+			</tr>
+			<tr>
+					<td>Releases published</td>
+					<td>15</td>
+			</tr>
+			<tr>
+					<td>Bot-filed data updates</td>
+					<td>32</td>
+			</tr>
+	</tbody>
+</table>
+<p>One hundred ninety-nine PRs and a completely clean queue at month&rsquo;s end — 196
+merged, 3 closed, none left dangling. The robots filed 32 of those on their
+own, the daily &ldquo;Update GitHub data&rdquo; paperwork from data-curated, and this
+month even the rejects tell a story: two of the three closed-without-merging
+PRs (<a href="https://github.com/chicks-net/data-curated/pull/620">#620</a> and
+<a href="https://github.com/chicks-net/data-curated/pull/621">#621</a>) were the
+robots&rsquo; own data-update runs from November 2, both filed and both closed —
+the updater raced itself and lost twice. The third
+(<a href="https://github.com/fini-net/gh-observer/pull/567">gh-observer #567</a>) was
+a go-modules update that later module updates overtook. Quality control
+cuts both ways, and I&rsquo;m choosing to be proud of that.</p>
+<p>The usual caveat on the profile rows: 31 of the contributions behind them
+are private-restricted, so the PR rows are the real public census and the
+profile rows are an upper bound. I left 258 PR reviews, up from October&rsquo;s
+205 — supervising the fleet&rsquo;s homework keeps escalating. The busiest repos
+were template-repo (23 PRs), this very website (21), data-curated (18 human
+PRs on top of its 32 robot-filed ones), then the brand-new chicks-bricks
+and gh-observer at 16 each, with 25 of my own repos touched plus a couple
+upstream.</p>
+<h2 id="elsewhere">Elsewhere<a hidden class="anchor" aria-hidden="true" href="#elsewhere">#</a></h2>
+<p>Four PRs landed in repos I don&rsquo;t own this month, three of them back in
+<a href="https://github.com/DNSControl/dnscontrol">DNSControl/dnscontrol</a>, the
+DNS-as-code project that keeps absorbing my infrastructure habits.</p>
+<p>The big one was
+<a href="https://github.com/DNSControl/dnscontrol/pull/5075">#5075</a>, and it&rsquo;s the
+month&rsquo;s best review story precisely because the reviewer was human. The PR
+reworks the generated provider feature matrix in the docs: instead of one
+emoji column per record type, each provider now gets compact &ldquo;Supported&rdquo;
+and &ldquo;Unsupported&rdquo; cells, with <code>AUTODNSSEC</code> moved to the Provider API table
+where it always belonged. That meant regenerating
+the whole provider reference: 1,498 additions, 2,703 deletions, six commits.
+Maintainer
+<a href="https://github.com/TomOnTime">@TomOnTime</a> asked for a bullet list instead
+of a table (done), offered three more suggestions plus backticks (done),
+flagged a merge conflict that <code>bin/generate.sh</code> fixed as advertised, and
+asked one real question about filtered feature types that turned into a
+bug fix. A week after I opened it, he asked &ldquo;Ready for me to merge?&rdquo;, I
+said yes, and the reply was &ldquo;YAY!&rdquo; — the best review comment of the month,
+and I say that as someone whose reviewers are usually robots.</p>
+<p>Alongside it,
+<a href="https://github.com/DNSControl/dnscontrol/pull/5134">#5134</a> added
+GitHub-native build attestations to the release process and documented how
+to verify them, picking up where October&rsquo;s cosign signing work left off,
+and <a href="https://github.com/DNSControl/dnscontrol/pull/5126">#5126</a> corrected
+a stale download-artifact pin comment — a one-liner, but those comments
+are documentation too.</p>
+<p>And the smallest PR with the biggest bragging rights:
+<a href="https://github.com/avelino/awesome-go/pull/6846">awesome-go #6846</a> added
+<a href="https://github.com/chicks-net/ctm">ctm</a> to the Hardware section of
+<a href="https://github.com/avelino/awesome-go">awesome-go</a>. ctm is officially
+awesome now, and no one can take that away from me.</p>
+<h2 id="releases-shipped">Releases Shipped<a hidden class="anchor" aria-hidden="true" href="#releases-shipped">#</a></h2>
+<p>Fifteen releases across eleven repos. The highlights:</p>
+<h3 id="chicks-bricks-v010">chicks-bricks v0.1.0<a hidden class="anchor" aria-hidden="true" href="#chicks-bricks-v010">#</a></h3>
+<p>The newest repo in the fleet,
+<a href="https://github.com/fini-net/chicks-bricks">fini-net/chicks-bricks</a> —
+LEGO-related tools, data, and MOCs — was created November 15 and shipped
+<a href="https://github.com/fini-net/chicks-bricks/releases/tag/v0.1.0">v0.1.0</a> on
+November 17. In Perl, naturally, because some of us never left the good
+parts of 1998. The release carries two tools: part-colors (which colors is
+a set of parts available in?) and brick-labels (which of Tom Alphin&rsquo;s LEGO
+Brick Labels cover your parts?), plus a perlcritic workflow, scorecard
+badges, and the legally advisable LEGO trademark acknowledgment.</p>
+<h3 id="template-repo-v21-through-v23">template-repo v2.1 through v2.3<a hidden class="anchor" aria-hidden="true" href="#template-repo-v21-through-v23">#</a></h3>
+<p>Three releases in eleven days for the vendored just machinery that runs
+every PR in the fleet.
+<a href="https://github.com/fini-net/template-repo/releases/tag/v2.1">v2.1</a>
+(November 2) rolled up the whole gh-process v10.0 → v11.0 arc — repo-toml
+stub sandboxing, binary-artifact media splits, the compliance suite, and
+&ldquo;release confirms before going backwards.&rdquo;
+<a href="https://github.com/fini-net/template-repo/releases/tag/v2.2">v2.2</a>
+(November 13) added the signed-release workflow (cosign, SBOM,
+attestations, SLSA provenance) to the template itself, and
+<a href="https://github.com/fini-net/template-repo/releases/tag/v2.3">v2.3</a> (the
+same day) fixed <code>checksums.txt</code> to record bare basenames so <code>sha256sum -c</code>
+actually works. Every &ldquo;gh-process vX.Y&rdquo; line in this post shipped through
+here first.</p>
+<h3 id="ctm-v031-still-on-tap">ctm v0.3.1, still on tap<a hidden class="anchor" aria-hidden="true" href="#ctm-v031-still-on-tap">#</a></h3>
+<p><a href="https://github.com/chicks-net/ctm/releases/tag/v0.3.1">ctm v0.3.1</a>
+(November 13) pushed test coverage to 96.9% by covering error paths and
+exit codes, and the release notes include the usual keyless-cosign
+verification instructions for the binaries.
+<a href="https://github.com/chicks-net/homebrew-chicks/releases/tag/v1.2">homebrew-chicks v1.2</a>
+(November 21) rolled the v0.3.1 formula into the tap, inlined some
+single-use methods per a new Homebrew cop, and picked up GitHub-native
+build attestations of its own.</p>
+<h3 id="gh-observer-v441">gh-observer v4.4.1<a hidden class="anchor" aria-hidden="true" href="#gh-observer-v441">#</a></h3>
+<p><a href="https://github.com/fini-net/gh-observer/releases/tag/v4.4.1">gh-observer v4.4.1</a>
+(November 11) turned Copilot review detection off by default, started
+sorting running jobs by their historical average duration, made gitleaks
+skip bot PRs, and landed the <code>run()</code>-guard test suite from the notable PR
+below.</p>
+<h3 id="gh-amp-v06">gh-amp v0.6<a hidden class="anchor" aria-hidden="true" href="#gh-amp-v06">#</a></h3>
+<p><a href="https://github.com/fini-net/gh-amp/releases/tag/v0.6">gh-amp v0.6</a>
+(November 23) renders draft PR numbers in grey, falls back to the full
+check rollup when the required lens is unavailable, and added a signed
+release workflow with dual provenance.</p>
+<h3 id="data-curated-v15">data-curated v1.5<a hidden class="anchor" aria-hidden="true" href="#data-curated-v15">#</a></h3>
+<p><a href="https://github.com/chicks-net/data-curated/releases/tag/v1.5">data-curated v1.5</a>
+(November 7) is the cumulative rollup: github-update fixes (apt caching to
+survive Azure mirror stalls, duplicate-run guards), STRICT SQLite tables
+for the us-states and us-cities datasets, and the music pipeline — Spotify
+playlists downloaded, Liked Songs lyrics fetched from LRCLIB into SQLite,
+lyric languages detected. The month kept going after the tag, too: YouTube
+audio extraction for loading onto Tonies and an &ldquo;All Liked Music Videos&rdquo;
+playlist are merged and waiting for v1.6.</p>
+<h3 id="www-chicks-net-v202611-and-v202612">www-chicks-net v2026.11 and v2026.12<a hidden class="anchor" aria-hidden="true" href="#www-chicks-net-v202611-and-v202612">#</a></h3>
+<p>This site shipped twice.
+<a href="https://github.com/chicks-net/www-chicks-net/releases/tag/v2026.11">v2026.11</a>
+(November 12) carried the Joker Economy post — fourteen years of National
+Mah Jongg League card stats — plus an MIT license, StepSecurity hardening,
+and signed releases with cosign and SLSA provenance.
+<a href="https://github.com/chicks-net/www-chicks-net/releases/tag/v2026.12">v2026.12</a>
+(November 21) added a CODEOWNERS file and a lighthouse badge I am entirely
+too pleased with. The post you&rsquo;re reading rides on that machinery.</p>
+<h3 id="the-maintenance-fleet">The maintenance fleet<a hidden class="anchor" aria-hidden="true" href="#the-maintenance-fleet">#</a></h3>
+<p><a href="https://github.com/fini-net/fini-infra/releases/tag/v4.6">fini-infra v4.6</a>
+(November 21) added CODEOWNERS, migrated actionlint to the official
+download script, and got the full badge treatment (SLSA, CI, license,
+OpenTofu, renovate).
+<a href="https://github.com/fini-net/fini-coredns-example/releases/tag/v1.5">fini-coredns-example v1.5</a>
+(November 29) implemented codecov &ldquo;for the golang&rdquo; amid the usual dependabot
+tide.
+<a href="https://github.com/chicks-net/chicks-home/releases/tag/v42.7">chicks-home v42.7</a>
+and
+<a href="https://github.com/chicks-net/chicks-home/releases/tag/v42.8">v42.8</a>
+(November 2 and 19) kept the dotfiles and agent configs honest. Nobody
+writes folk songs about this layer, but the lights stayed on.</p>
+<h2 id="notable-pull-requests">Notable Pull Requests<a hidden class="anchor" aria-hidden="true" href="#notable-pull-requests">#</a></h2>
+<h3 id="chicks-bricks-8-brick-labels"><a href="https://github.com/fini-net/chicks-bricks/pull/8">chicks-bricks #8: brick-labels</a><a hidden class="anchor" aria-hidden="true" href="#chicks-bricks-8-brick-labels">#</a></h3>
+<p>Three thousand and sixty additions answering a very specific question:
+which of Tom Alphin&rsquo;s LEGO Brick Labels cover your parts? Four rounds of
+Claude review, each answered point by point — 385 hermetic tests after
+round one, 400 after round two, 433 after three, and 436 plus a 17-for-17
+live smoke check after four. The repo was days old. This is what happens
+when a hobby acquires infrastructure.</p>
+<h3 id="template-repo-428-gh-process-v102"><a href="https://github.com/fini-net/template-repo/pull/428">template-repo #428: gh-process v10.2</a><a hidden class="anchor" aria-hidden="true" href="#template-repo-428-gh-process-v102">#</a></h3>
+<p>The month&rsquo;s most-reviewed PR: 862 additions, eleven commits, and five named
+review rounds (&ldquo;Round 5 response&rdquo; is right there in the thread). It
+sandboxes the repo-toml stub into a tempdir with a <code>repo_toml_check</code>
+sentinel so a compliance check can&rsquo;t silently scribble on the repo. My
+favorite exchange was the reviewer&rsquo;s <code>-P</code> versus cwd precedence claim
+getting &ldquo;verified, then pinned&rdquo; with an empirical test. Trust, but
+instrument.</p>
+<h3 id="www-chicks-net-470-pin-verify-release-attestation-checks"><a href="https://github.com/chicks-net/www-chicks-net/pull/470">www-chicks-net #470: pin verify-release attestation checks</a><a hidden class="anchor" aria-hidden="true" href="#www-chicks-net-470-pin-verify-release-attestation-checks">#</a></h3>
+<p>Only 75 additions, but four rounds of review for a PR this size says
+something about the stakes. <code>verify-release</code> now pins <code>gh attestation verify</code> to the release workflow&rsquo;s signer identity, refuses to run on <code>gh</code>
+older than 2.68, and documents why SBOM verification is deliberately out
+of scope. Supply-chain work is mostly being precise about what you&rsquo;re <em>not</em>
+checking.</p>
+<h3 id="gh-observer-587-tests-for-maingo-run-guards"><a href="https://github.com/fini-net/gh-observer/pull/587">gh-observer #587: tests for main.go run() guards</a><a hidden class="anchor" aria-hidden="true" href="#gh-observer-587-tests-for-maingo-run-guards">#</a></h3>
+<p>841 additions and exactly one deletion — a pure test PR (plus a <code>go.mod</code>
+toolchain bump, as the reviewer was careful to note) covering <code>run()</code>&rsquo;s
+early-return guards, run snapshots, and repo auto-detect. Three rounds of
+review, and a force-push near the end to get <code>Signed-off-by</code> on every
+commit when two checks went red. Test-only PRs are the vegetables of the
+month, and I ate them.</p>
+<h3 id="megamap-44-a-modulino-is-born"><a href="https://github.com/chicks-net/megamap/pull/44">megamap #44: a modulino is born</a><a hidden class="anchor" aria-hidden="true" href="#megamap-44-a-modulino-is-born">#</a></h3>
+<p>megamap is a MegaRAID drive-mapping Perl script from early 2014 that served
+faithfully and never once asked for a unit test. That changed: 558
+additions and 124 deletions later it&rsquo;s a proper modulino
+(<code>main() unless caller;</code>) with an extracted module, a test suite, and a
+Codecov pipeline with OIDC. Two rounds of review, then green CI end to end.
+Nearly thirteen years is not too late to write tests, and I have the badge
+to prove it.</p>
+<p>Honorable mention to
+<a href="https://github.com/fini-net/template-repo/pull/476">template-repo #476</a>,
+the gh-process v11.6 recipe — <code>just coverage</code> plus Codecov OIDC upload, 424
+additions, three review rounds — that turned the coverage crusade into a
+copy-paste operation for the rest of the fleet.</p>
+<h2 id="embedded-metadata">Embedded Metadata<a hidden class="anchor" aria-hidden="true" href="#embedded-metadata">#</a></h2>
+<p>These are times where it seems good to be explicit about our choices about and
+usage of AI (Artificial Intelligence). Plus any links to cross-posts I do.</p>
+<ul>
+<li>This post was drafted by GLM-5.3 in OpenCode using the <code>gh-recap</code> skill;
+the numbers came straight from GitHub&rsquo;s API via the <code>gh</code> CLI on 2026-12-01.
+Review-cycle counts come from the actual PR comment threads, bots included,
+warts and all.</li>
+<li>The PR carrying this post gets code-reviewed in CI by Claude Code — robots
+reviewing robots, which felt thematically correct.</li>
+<li>The draft was reviewed and edited by me before publishing. The opinions,
+jokes, and any errors are mine.</li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.chicks.net/tags/free-software/">Free-Software</a></li>
+      <li><a href="https://www.chicks.net/tags/github/">Github</a></li>
+      <li><a href="https://www.chicks.net/tags/programming/">Programming</a></li>
+      <li><a href="https://www.chicks.net/tags/release-engineering/">Release-Engineering</a></li>
+    </ul>
+
+<ul class="share-buttons">
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases on linkedin"
+            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fwww.chicks.net%2fposts%2f2026-11-30-github-recap-2026-11%2f&amp;title=November%202026%20on%20GitHub%3a%20Bricks%2c%20Coverage%2c%20and%20Fifteen%20Releases&amp;summary=November%202026%20on%20GitHub%3a%20Bricks%2c%20Coverage%2c%20and%20Fifteen%20Releases&amp;source=https%3a%2f%2fwww.chicks.net%2fposts%2f2026-11-30-github-recap-2026-11%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases on reddit"
+            href="https://reddit.com/submit?url=https%3a%2f%2fwww.chicks.net%2fposts%2f2026-11-30-github-recap-2026-11%2f&title=November%202026%20on%20GitHub%3a%20Bricks%2c%20Coverage%2c%20and%20Fifteen%20Releases">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-3.446,265.638c0,-22.964 -18.616,-41.58 -41.58,-41.58c-11.211,0 -21.361,4.457 -28.841,11.666c-28.424,-20.508 -67.586,-33.757 -111.204,-35.278l18.941,-89.121l61.884,13.157c0.756,15.734 13.642,28.29 29.56,28.29c16.407,0 29.706,-13.299 29.706,-29.701c0,-16.403 -13.299,-29.702 -29.706,-29.702c-11.666,0 -21.657,6.792 -26.515,16.578l-69.105,-14.69c-1.922,-0.418 -3.939,-0.042 -5.585,1.036c-1.658,1.073 -2.811,2.761 -3.224,4.686l-21.152,99.438c-44.258,1.228 -84.046,14.494 -112.837,35.232c-7.468,-7.164 -17.589,-11.591 -28.757,-11.591c-22.965,0 -41.585,18.616 -41.585,41.58c0,16.896 10.095,31.41 24.568,37.918c-0.639,4.135 -0.99,8.328 -0.99,12.576c0,63.977 74.469,115.836 166.33,115.836c91.861,0 166.334,-51.859 166.334,-115.836c0,-4.218 -0.347,-8.387 -0.977,-12.493c14.564,-6.47 24.735,-21.034 24.735,-38.001Zm-119.474,108.193c-20.27,20.241 -59.115,21.816 -70.534,21.816c-11.428,0 -50.277,-1.575 -70.522,-21.82c-3.007,-3.008 -3.007,-7.882 0,-10.889c3.003,-2.999 7.882,-3.003 10.885,0c12.777,12.781 40.11,17.317 59.637,17.317c19.522,0 46.86,-4.536 59.657,-17.321c3.016,-2.999 7.886,-2.995 10.885,0.008c3.008,3.011 3.003,7.882 -0.008,10.889Zm-5.23,-48.781c-16.373,0 -29.701,-13.324 -29.701,-29.698c0,-16.381 13.328,-29.714 29.701,-29.714c16.378,0 29.706,13.333 29.706,29.714c0,16.374 -13.328,29.698 -29.706,29.698Zm-160.386,-29.702c0,-16.381 13.328,-29.71 29.714,-29.71c16.369,0 29.689,13.329 29.689,29.71c0,16.373 -13.32,29.693 -29.689,29.693c-16.386,0 -29.714,-13.32 -29.714,-29.693Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases on facebook"
+            href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2fwww.chicks.net%2fposts%2f2026-11-30-github-recap-2026-11%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases on whatsapp"
+            href="https://api.whatsapp.com/send?text=November%202026%20on%20GitHub%3a%20Bricks%2c%20Coverage%2c%20and%20Fifteen%20Releases%20-%20https%3a%2f%2fwww.chicks.net%2fposts%2f2026-11-30-github-recap-2026-11%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases on telegram"
+            href="https://telegram.me/share/url?text=November%202026%20on%20GitHub%3a%20Bricks%2c%20Coverage%2c%20and%20Fifteen%20Releases&amp;url=https%3a%2f%2fwww.chicks.net%2fposts%2f2026-11-30-github-recap-2026-11%2f">
+            <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share November 2026 on GitHub: Bricks, Coverage, and Fifteen Releases on ycombinator"
+            href="https://news.ycombinator.com/submitlink?t=November%202026%20on%20GitHub%3a%20Bricks%2c%20Coverage%2c%20and%20Fifteen%20Releases&u=https%3a%2f%2fwww.chicks.net%2fposts%2f2026-11-30-github-recap-2026-11%2f">
+            <svg version="1.1" xml:space="preserve" width="30px" height="30px" viewBox="0 0 512 512" fill="currentColor"
+                xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">
+                <path
+                    d="M449.446 0C483.971 0 512 28.03 512 62.554L512 449.446C512 483.97 483.97 512 449.446 512L62.554 512C28.03 512 0 483.97 0 449.446L0 62.554C0 28.03 28.029 0 62.554 0L449.446 0ZM183.8767 87.9921H121.8427L230.6673 292.4508V424.0079H281.3328V292.4508L390.1575 87.9921H328.1233L256 238.2489z" />
+            </svg>
+        </a>
+    </li>
+</ul>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.chicks.net/">Christopher Hicks</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
