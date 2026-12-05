@@ -43,22 +43,22 @@ draft = false
 - {{< scorecard owner="chicks-net" repo="homebrew-freelawproject" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="megamap" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="pixel_traffic_sikuli" codecov="true" >}}
-- {{< scorecard owner="chicks-net" repo="check-s3-file-age" >}}
 - {{< scorecard owner="chicks-net" repo="aws-iam-rotate" codecov="true" >}}
+- {{< scorecard owner="chicks-net" repo="check-s3-file-age" >}}
 - {{< scorecard owner="chicks-net" repo="google-plus-posts-dumper" codecov="true" >}}
 
 ### fini-net
 
 - {{< scorecard owner="fini-net" repo="gh-observer" codecov="true" >}}
+- {{< scorecard owner="fini-net" repo="gh-amp" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="fini-infra" >}}
 - {{< scorecard owner="fini-net" repo="template-repo" codecov="true" >}}
-- {{< scorecard owner="fini-net" repo="gh-amp" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="datadog-service-analyzer" >}}
+- {{< scorecard owner="fini-net" repo="macaw" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="fini-clock" >}}
 - {{< scorecard owner="fini-net" repo="fini-coredns-example" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="chicks-bricks" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="quilt-shop-proximity" >}}
-- {{< scorecard owner="fini-net" repo="macaw" codecov="true" >}}
 
 ### DNSControl
 
