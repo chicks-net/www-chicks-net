@@ -78,13 +78,18 @@ with its id. If a run fails or the result looks wrong, report it with
 
 ## 4. Save the raw original and the prompt
 
-Download the run's image URL (hosted on `g.spiral.ai` or
-`f4220df6752db5724ae9a952a6c06bd6.r2.cloudflarestorage.com`; if a link
-names another host, allow that host):
+Download the run's image URL. Spiral serves outputs from its own hosts
+(commonly `g.spiral.ai` or an `r2.cloudflarestorage.com` bucket) over
+https — don't hard-code the host; download from whatever host the run
+result names, and if the environment doesn't recognize the host, allow
+it after confirming it's this run's output link:
 
 ```bash
-curl -L -o originals/<basename>.png "<image url>"
+curl -fL -o originals/<basename>.png "<image url>"
 ```
+
+(`-f` fails fast on HTTP errors instead of saving an error page as a
+"PNG".)
 
 Verify it with `file` — a real PNG of the expected dimensions.
 
@@ -94,6 +99,7 @@ exact prompt text sent to Spiral, so the cover can be regenerated later:
 ```text
 Model: <provider/model> (<resolution>, <aspect ratio>)
 Run: <spiral run id>, cost $<actual>, <YYYY-MM-DD>
+Convert: cwebp -q 80 -resize 1500 0 -> content/posts/<basename>.webp (<bytes> bytes)
 
 <prompt text verbatim>
 ```
@@ -105,7 +111,8 @@ cwebp -q 80 -resize 1500 0 originals/<basename>.png -o content/posts/<basename>.
 ```
 
 The `-resize 1500 0` caps the width at 1500px (height keeps its ratio) —
-the site's cover srcset tops out at 1500w, so wider pixels only bloat
+the theme never displays a cover wider than about 1500 CSS pixels
+(`sizes="(min-width: 768px) 720px, 100vw"`), so wider pixels only bloat
 downloads. The full-resolution raw stays in `originals/`. If `cwebp` is
 missing, fall back to
 `magick originals/<basename>.png -resize 1500 -quality 80 content/posts/<basename>.webp`.
@@ -130,15 +137,23 @@ cover.hidden = false
   the image, not the post's topic.
 - Flip `cover.hidden = true` to `cover.hidden = false`.
 
-The file beside the post plus that exact path is what lets
-`layouts/partials/cover.html` match it as a page-bundle resource and emit
-its responsive srcset (360–1500w) with relative URLs.
+The file beside the post plus that exact path keeps the cover partial
+and OpenGraph happy. A flat post file is not a page bundle, so
+`layouts/partials/cover.html` takes its absURL fallback: the rendered page
+gets a plain `<img src="https://www.chicks.net/posts/<basename>.webp">`
+with no srcset — exactly how every existing cover on the site renders
+(e.g. the Joker Economy cover). Keep the leading slash so that absURL is
+correct.
 
 ## 7. Verify and report
 
 Run `just hugo` to rebuild, then confirm the cover appears in
-`public/posts/<basename>/index.html` — an `<img ...>` inside
-`<figure class="entry-cover">` with the webp as its `src`.
+`public/posts/<basename>/index.html` exactly as expected for a flat post
+file: an `<img>` inside `<figure class="entry-cover">` whose `src` is
+`https://www.chicks.net/posts/<basename>.webp` with the alt text
+present — a plain img with no srcset, the absURL fallback. Also check
+that `<meta property="og:image">` names the same webp and that the webp
+was copied to `public/posts/<basename>.webp`.
 
 Report the four files touched — raw PNG, prompt TXT, WebP, and the post —
 with their sizes and the actual Spiral cost from the run.
