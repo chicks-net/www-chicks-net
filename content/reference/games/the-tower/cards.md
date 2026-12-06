@@ -9,9 +9,12 @@ draft = false
 
 All of these cards are maxed so your card description could differ in magnitude.
 
-My "Default" is basically unused and it represents where I stared before I worked on
-specialized presets for dissonance runs.  I keep Preset 2 empty so it is easy for 
-me to do to the quests that require you to have all cards unequipped.
+My "Default" is basically unused and it represents where I started before I worked on
+specialized presets for dissonance runs.  I keep Preset 2 empty so it is easy for
+me to do the quests that require you to have all cards unequipped.
+
+- ✅ = equipped
+- ⭕ = not equipped
 
 ## My current card sets
 
