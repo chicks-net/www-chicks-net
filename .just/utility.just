@@ -170,3 +170,50 @@ finder_dupes remove="":
             echo "{{GREEN}}✓ Removed $found file(s){{NORMAL}}"
         fi
     fi
+
+# convert TSV (file or stdin) into a compact Markdown table
+# Usage: gog sheets get <id> 'Cards!A:G' --plain | just tsv2md - 1
+#   file: TSV file path, or "-" for stdin (default)
+#   skip: leading lines to drop before the header row (default 0)
+[group('Utility')]
+[no-cd]
+tsv2md file="-" skip="0":
+    #!/usr/bin/env bash
+    set -euo pipefail # strict mode
+    file="{{ file }}"
+    skip="{{ skip }}"
+    if [[ "$file" != "-" && ! -f "$file" ]]; then
+        echo "{{RED}}Error: File '$file' not found{{NORMAL}}" >&2
+        exit 1
+    fi
+    if [[ ! "$skip" =~ ^[0-9]+$ ]]; then
+        echo "{{RED}}Error: skip must be a non-negative integer, got '$skip'{{NORMAL}}" >&2
+        exit 1
+    fi
+    # compact table style: exactly one space around each cell (markdownlint MD060)
+    # rows are buffered so short rows can be padded out to the widest row
+    cat -- "$file" | tail -n +$(( skip + 1 )) | tr -d '\r' | awk -F'\t' '
+        function cell(s) { gsub(/\|/, "\\|", s); sub(/^[ ]+/, "", s); sub(/[ ]+$/, "", s); return s }
+        $0 ~ /^[[:space:]]*$/ { next }
+        {
+            n++
+            nf[n] = NF
+            if (NF > cols) cols = NF
+            for (i = 1; i <= NF; i++) v[n, i] = cell($i)
+        }
+        END {
+            for (r = 1; r <= n; r++) {
+                line = "|"
+                for (i = 1; i <= cols; i++) {
+                    c = (i <= nf[r]) ? v[r, i] : ""
+                    line = line (c == "" ? " |" : " " c " |")   # empty cell: "| |"
+                }
+                print line
+                if (r == 1) {
+                    line = "|"
+                    for (i = 1; i <= cols; i++) line = line " --- |"
+                    print line
+                }
+            }
+        }
+    '
