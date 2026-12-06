@@ -171,7 +171,7 @@ finder_dupes remove="":
         fi
     fi
 
-# convert TSV (file or stdin) into an aligned Markdown table
+# convert TSV (file or stdin) into a compact Markdown table
 # Usage: gog sheets get <id> 'Cards!A:G' --plain | just tsv2md - 1
 #   file: TSV file path, or "-" for stdin (default)
 #   skip: leading lines to drop before the header row (default 0)
@@ -190,33 +190,30 @@ tsv2md file="-" skip="0":
         echo "{{RED}}Error: skip must be a non-negative integer, got '$skip'{{NORMAL}}" >&2
         exit 1
     fi
-    # awk reads the input twice (widths, then output), so stash stdin first
-    tmp=$(mktemp "${TMPDIR:-/tmp}/tsv2md.XXXXXX")
-    trap 'rm -f "$tmp"' EXIT
-    cat -- "$file" | tail -n +$(( skip + 1 )) | tr -d '\r' > "$tmp"
-    awk -F'\t' '
+    # compact table style: exactly one space around each cell (markdownlint MD060)
+    # rows are buffered so short rows can be padded out to the widest row
+    cat -- "$file" | tail -n +$(( skip + 1 )) | tr -d '\r' | awk -F'\t' '
         function cell(s) { gsub(/\|/, "\\|", s); sub(/^[ ]+/, "", s); sub(/[ ]+$/, "", s); return s }
-        function pad(s, n) { while (length(s) < n) s = s " "; return s }
-        function dashes(n,   d) { d = ""; while (length(d) < n) d = d "-"; return d }
-        NR == FNR {
-            if ($0 ~ /^[[:space:]]*$/) next
-            if (NF > cols) cols = NF
-            for (i = 1; i <= NF; i++) { c = cell($i); if (length(c) > w[i]) w[i] = length(c) }
-            next
-        }
         $0 ~ /^[[:space:]]*$/ { next }
         {
-            line = "|"
-            for (i = 1; i <= cols; i++) {
-                if (w[i] < 3) w[i] = 3
-                line = line " " pad(cell(i <= NF ? $i : ""), w[i]) " |"
-            }
-            print line
-            if (!header_done) {
+            n++
+            nf[n] = NF
+            if (NF > cols) cols = NF
+            for (i = 1; i <= NF; i++) v[n, i] = cell($i)
+        }
+        END {
+            for (r = 1; r <= n; r++) {
                 line = "|"
-                for (i = 1; i <= cols; i++) line = line " " dashes(w[i]) " |"
+                for (i = 1; i <= cols; i++) {
+                    c = (i <= nf[r]) ? v[r, i] : ""
+                    line = line (c == "" ? " |" : " " c " |")   # empty cell: "| |"
+                }
                 print line
-                header_done = 1
+                if (r == 1) {
+                    line = "|"
+                    for (i = 1; i <= cols; i++) line = line " --- |"
+                    print line
+                }
             }
         }
-    ' "$tmp" "$tmp"
+    '
