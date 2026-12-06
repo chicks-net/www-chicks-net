@@ -84,6 +84,10 @@ https — don't hard-code the host; download from whatever host the run
 result names, and if the environment doesn't recognize the host, allow
 it after confirming it's this run's output link:
 
+Check `test -e originals/<basename>.png` first — if an original already
+exists, stop and confirm the regen (see the ground rules) before
+downloading:
+
 ```bash
 curl -fL -o originals/<basename>.png "<image url>"
 ```
@@ -98,11 +102,16 @@ exact prompt text sent to Spiral, so the cover can be regenerated later:
 
 ```text
 Model: <provider/model> (<resolution>, <aspect ratio>)
-Run: <spiral run id>, cost $<actual>, <YYYY-MM-DD>
+Run: <spiral run id>, est $<estimated>, cost $<actual>, <YYYY-MM-DD>
 Convert: cwebp -q 80 -resize 1500 0 -> content/posts/<basename>.webp (<bytes> bytes)
 
 <prompt text verbatim>
 ```
+
+The `est` is the run's estimated cost and `cost` what it actually
+charged, so regens can be compared. The `Convert:` line repeats the
+exact `cwebp` command and settings used in step 5, so the two can't drift
+apart.
 
 ## 5. Convert to WebP
 
@@ -117,8 +126,8 @@ downloads. The full-resolution raw stays in `originals/`. If `cwebp` is
 missing, fall back to
 `magick originals/<basename>.png -resize 1500 -quality 80 content/posts/<basename>.webp`.
 
-Covers run about 90–150 KB at these settings; if the result is wildly
-bigger, say so before moving on. AI-generated images have no GPS
+Covers run about 90–150 KB at these settings; if the result is over
+300 KB, say so before moving on. AI-generated images have no GPS
 metadata, so `just gps_rm` isn't needed.
 
 ## 6. Wire up the front matter

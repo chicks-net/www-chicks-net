@@ -1,5 +1,5 @@
 Model: fal/google/nano-banana-2.1 (2K, 16:9 landscape)
-Run: 01a24935-522e-7fc0-aacc-145839b03330, cost $0.077386, 2026-12-05
+Run: 01a24935-522e-7fc0-aacc-145839b03330, est $0.112024, cost $0.077386, 2026-12-05
 Convert: cwebp -q 80 -resize 1500 0 -> content/posts/2026-11-29-death-of-software-as-a-craft.webp (129806 bytes)
 
 A cozy hand-crafted needle-felted wool diorama of the history of computing rising up a staircase: on the lowest step, felt punchcards and a vintage mainframe; on the middle step, a green felt circuit board with a microchip; on the next step, a fluffy white cloud; on the top step, a cute friendly robot with button eyes reaching toward the sky. Every object is made of soft stitched felt with visible seams, fuzzy wool fibers, layered fabric, and embroidered details. Warm craft-store aesthetic, landscape composition, no text anywhere.
