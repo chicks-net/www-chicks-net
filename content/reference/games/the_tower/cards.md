@@ -34,7 +34,7 @@ All of these cards are maxed so your card description could differ in magnitude.
 | Energy Net | Fires an Energy Net at the Boss. Immobilizing it for 4.3s. | ✅ | ⭕ | ✅ | ✅ | ✅ |
 | Super Tower | Periodically activates Super Tower for 15s. Increases Projectile Damage by 9.5x (30 sec cooldown) | ✅ | ⭕ | ⭕ | ⭕ | ✅ |
 | Second Wind | Once per Round: Revive Tower at 50% Health, respawn Wall, & grant Invincibility for 40s. | ✅ | ⭕ | ✅ | ✅ | ✅ |
-| Demon Mode | Once per Round: Activate Daemon Mode. Grants 300x Projectile Damage & Invincibilty for 300s. | ✅ | ⭕ | ⭕ | ✅ | ✅ |
+| Demon Mode | Once per Round: Activate Daemon Mode. Grants 300x Projectile Damage & Invincibility for 300s. | ✅ | ⭕ | ⭕ | ✅ | ✅ |
 | Energy Shield | Gain an Energy Shield that blocks 1 attack, replenishes after 8 minutes. | ✅ | ⭕ | ✅ | ✅ | ✅ |
 | Wave Accelerator | Reduces the cooldown between waves by 54% | ⭕ | ⭕ | ✅ | ✅ | ✅ |
 | Berserker | Increase the damage by 1.4% of total damage absorbed this round (max of x8 tower damage) | ⭕ | ⭕ | ✅ | ⭕ | ✅ |

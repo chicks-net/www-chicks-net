@@ -16,8 +16,8 @@ References relating to The Tower.
 ## My analysis
 
 Visit [my data-curated repo on github](https://github.com/chicks-net/data-curated/tree/main/individuals/chicks/games/the-tower)
-to see years of me playing the game analyzed in various ways.  There a variety of graphs and
-table that I reference for how to optimize my gameplay.
+to see years of me playing the game analyzed in various ways.  There are a wide variety
+of graphs and summary tables that I reference for how to optimize my gameplay.
 
 ## Other helpful info
 
