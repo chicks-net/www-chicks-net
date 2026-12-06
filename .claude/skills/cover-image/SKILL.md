@@ -22,6 +22,9 @@ default settings.
   neighboring lines.
 - Spiral runs are paid. Show the prompt and the estimated cost before the
   paid run, unless the user already described exactly what they want.
+- This skill depends on the Spiral MCP connection (`discover`, `inspect`,
+  `run`). If Spiral isn't available, say so and stop — don't improvise
+  a different image source.
 - Don't run `just pr` unless asked. Running `just hugo` at the end to
   verify the cover renders is expected.
 
@@ -80,15 +83,16 @@ with its id. If a run fails or the result looks wrong, report it with
 
 ## 4. Save the raw original and the prompt
 
+Check `test -e originals/<basename>.png` first — if an original already
+exists, stop and confirm the regen (see the ground rules) before
+downloading.
+
 Download the run's image URL. Spiral serves outputs from its own hosts
 (commonly `g.spiral.ai` or an `r2.cloudflarestorage.com` bucket) over
-https — don't hard-code the host; download from whatever host the run
-result names, and if the environment doesn't recognize the host, the
-agent checks it against the run's own output URL before allowing it:
-
-Check `test -e originals/<basename>.png` again as a final guard — if an
-original already exists, stop and confirm the regen (see the ground
-rules) before downloading:
+https. Only download from the URL the run result returns — never a
+hand-typed one — and if the environment doesn't recognize the host,
+match it against the run's output URL before allowing it. (`curl -fL`
+follows redirects, so pass it the run's URL exactly.)
 
 ```bash
 curl -fL -o originals/<basename>.png "<image url>"
