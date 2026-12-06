@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>The Tower on Christopher Hicks</title>
-    <link>https://www.chicks.net/reference/games/the_tower/</link>
+    <link>https://www.chicks.net/reference/games/the-tower/</link>
     <description>Recent content in The Tower on Christopher Hicks</description>
     <image>
       <title>Christopher Hicks</title>
@@ -12,19 +12,19 @@
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="https://www.chicks.net/reference/games/the_tower/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.chicks.net/reference/games/the-tower/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Currency Rate Conversions</title>
-      <link>https://www.chicks.net/reference/games/the_tower/conversions/</link>
+      <link>https://www.chicks.net/reference/games/the-tower/conversions/</link>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://www.chicks.net/reference/games/the_tower/conversions/</guid>
+      <guid>https://www.chicks.net/reference/games/the-tower/conversions/</guid>
       <description>Convert between Billions/Minute, Billions/Hour, and Minutes/Billion</description>
     </item>
     <item>
       <title>My Cards in The Tower</title>
-      <link>https://www.chicks.net/reference/games/the_tower/cards/</link>
+      <link>https://www.chicks.net/reference/games/the-tower/cards/</link>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://www.chicks.net/reference/games/the_tower/cards/</guid>
+      <guid>https://www.chicks.net/reference/games/the-tower/cards/</guid>
       <description>Maxed card choices with 22 slots</description>
     </item>
   </channel>
