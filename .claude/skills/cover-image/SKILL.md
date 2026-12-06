@@ -30,8 +30,10 @@ default settings.
 Find the post in `content/posts/`. The basename is the filename without
 extension, e.g. `2026-11-29-death-of-software-as-a-craft.md` →
 `2026-11-29-death-of-software-as-a-craft`. If no post is named, ask which
-one. If the post already has a live cover (uncommented `cover.image`),
-confirm the user wants a regen before spending money.
+one. Before any paid run, check for an existing cover: a live
+(uncommented) `cover.image` in the post, or `test -e
+originals/<basename>.png`, means this is a regen — confirm the user wants
+that before spending money.
 
 ## 2. Craft the prompt
 
@@ -81,12 +83,12 @@ with its id. If a run fails or the result looks wrong, report it with
 Download the run's image URL. Spiral serves outputs from its own hosts
 (commonly `g.spiral.ai` or an `r2.cloudflarestorage.com` bucket) over
 https — don't hard-code the host; download from whatever host the run
-result names, and if the environment doesn't recognize the host, allow
-it after confirming it's this run's output link:
+result names, and if the environment doesn't recognize the host, the
+agent checks it against the run's own output URL before allowing it:
 
-Check `test -e originals/<basename>.png` first — if an original already
-exists, stop and confirm the regen (see the ground rules) before
-downloading:
+Check `test -e originals/<basename>.png` again as a final guard — if an
+original already exists, stop and confirm the regen (see the ground
+rules) before downloading:
 
 ```bash
 curl -fL -o originals/<basename>.png "<image url>"
@@ -101,7 +103,7 @@ Write `originals/<basename>.txt` holding the metadata header and the
 exact prompt text sent to Spiral, so the cover can be regenerated later:
 
 ```text
-Model: <provider/model> (<resolution>, <aspect ratio>)
+Model: <provider/model> (<resolution>, <aspect ratio>, num_images <N>, output_format <fmt>)
 Run: <spiral run id>, est $<estimated>, cost $<actual>, <YYYY-MM-DD>
 Convert: cwebp -q 80 -resize 1500 0 -> content/posts/<basename>.webp (<bytes> bytes)
 
