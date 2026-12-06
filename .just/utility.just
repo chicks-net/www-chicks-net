@@ -170,3 +170,53 @@ finder_dupes remove="":
             echo "{{GREEN}}✓ Removed $found file(s){{NORMAL}}"
         fi
     fi
+
+# convert TSV (file or stdin) into an aligned Markdown table
+# Usage: gog sheets get <id> 'Cards!A:G' --plain | just tsv2md - 1
+#   file: TSV file path, or "-" for stdin (default)
+#   skip: leading lines to drop before the header row (default 0)
+[group('Utility')]
+[no-cd]
+tsv2md file="-" skip="0":
+    #!/usr/bin/env bash
+    set -euo pipefail # strict mode
+    file="{{ file }}"
+    skip="{{ skip }}"
+    if [[ "$file" != "-" && ! -f "$file" ]]; then
+        echo "{{RED}}Error: File '$file' not found{{NORMAL}}" >&2
+        exit 1
+    fi
+    if [[ ! "$skip" =~ ^[0-9]+$ ]]; then
+        echo "{{RED}}Error: skip must be a non-negative integer, got '$skip'{{NORMAL}}" >&2
+        exit 1
+    fi
+    # awk reads the input twice (widths, then output), so stash stdin first
+    tmp=$(mktemp "${TMPDIR:-/tmp}/tsv2md.XXXXXX")
+    trap 'rm -f "$tmp"' EXIT
+    cat -- "$file" | tail -n +$(( skip + 1 )) | tr -d '\r' > "$tmp"
+    awk -F'\t' '
+        function cell(s) { gsub(/\|/, "\\|", s); sub(/^[ ]+/, "", s); sub(/[ ]+$/, "", s); return s }
+        function pad(s, n) { while (length(s) < n) s = s " "; return s }
+        function dashes(n,   d) { d = ""; while (length(d) < n) d = d "-"; return d }
+        NR == FNR {
+            if ($0 ~ /^[[:space:]]*$/) next
+            if (NF > cols) cols = NF
+            for (i = 1; i <= NF; i++) { c = cell($i); if (length(c) > w[i]) w[i] = length(c) }
+            next
+        }
+        $0 ~ /^[[:space:]]*$/ { next }
+        {
+            line = "|"
+            for (i = 1; i <= cols; i++) {
+                if (w[i] < 3) w[i] = 3
+                line = line " " pad(cell(i <= NF ? $i : ""), w[i]) " |"
+            }
+            print line
+            if (!header_done) {
+                line = "|"
+                for (i = 1; i <= cols; i++) line = line " " dashes(w[i]) " |"
+                print line
+                header_done = 1
+            }
+        }
+    ' "$tmp" "$tmp"
