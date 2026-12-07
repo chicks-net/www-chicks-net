@@ -120,6 +120,11 @@ high-res originals outside `content/` (for example under `assets/` or a separate
 the derived, optimized image referenced by the page should live next to the
 post.
 
+`images/badges/` holds README-only badge SVGs (e.g. the self-hosted ForTheBadge
+`powered-by-electricity.svg`, saved when forthebadge.com shut down, with the
+upstream MIT notice in `images/badges/LICENSE`). Top-level `images/` is not a
+Hugo publish path, so these never reach the live site.
+
 ## Branch Naming
 
 All branches follow the pattern `chicks/<timestamp>-<description>` or

@@ -11,7 +11,7 @@
 [![Lighthouse CI](https://github.com/chicks-net/www-chicks-net/actions/workflows/lighthouse.yml/badge.svg?branch=main)](https://github.com/chicks-net/www-chicks-net/actions/workflows/lighthouse.yml)
 [![Lighthouse CI](https://img.shields.io/github/actions/workflow/status/chicks-net/www-chicks-net/lighthouse.yml?branch=main&label=Lighthouse%20CI&logo=lighthouse&logoColor=white)](https://github.com/chicks-net/www-chicks-net/actions/workflows/lighthouse.yml)
 
-[![ForTheBadge powered-by-electricity](http://ForTheBadge.com/images/badges/powered-by-electricity.svg)](http://ForTheBadge.com)
+[![ForTheBadge powered-by-electricity](images/badges/powered-by-electricity.svg)](https://github.com/andrewsbarbaro/for-the-badge)
 
 The [https://www.chicks.net/](https://www.chicks.net) web site is built and
 maintained with [Hugo](https://gohugo.io/)!
@@ -41,6 +41,9 @@ This repo is licensed under the [MIT license](LICENSE).
   that made this possible.
 - Thanks to [just](https://just.systems/man/en/) and
   [GitHub CLI](https://cli.github.com/) for fostering automation.
+- Thanks to [ForTheBadge](https://github.com/andrewsbarbaro/for-the-badge)
+  for the electricity badge, self-hosted here from the MIT-licensed upstream
+  now that forthebadge.com is shutting down.
 
 ## Just is awesome
 
