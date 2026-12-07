@@ -41,7 +41,7 @@ This repo is licensed under the [MIT license](LICENSE).
   that made this possible.
 - Thanks to [just](https://just.systems/man/en/) and
   [GitHub CLI](https://cli.github.com/) for fostering automation.
-- Thanks to [for the badge](https://github.com/andrewsbarbaro/for-the-badge)
+- Thanks to [ForTheBadge](https://github.com/andrewsbarbaro/for-the-badge)
   for the electricity badge, self-hosted here from the MIT-licensed upstream
   now that forthebadge.com is shutting down.
 
