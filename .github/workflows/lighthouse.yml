@@ -121,7 +121,7 @@ jobs:
         if: steps.guard.outputs.public_dir == 'present'
         # Pinned to the commit the v12 tag points at; third-party actions
         # should not be trusted on a mutable floating tag.
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
+        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # v13
         with:
           # The URL to audit comes from the matrix (prefixed with the
           # static server origin); lighthouserc.json supplies
