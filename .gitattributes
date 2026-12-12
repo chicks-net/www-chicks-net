@@ -2,3 +2,7 @@
 *.html  linguist-documentation
 
 *.md	linguist-detectable
+
+# .just/ modules are vendored template tooling - keep them out of
+# GitHub language statistics (added by reclean)
+.just/** linguist-vendored
