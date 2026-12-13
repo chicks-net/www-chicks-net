@@ -51,7 +51,7 @@ draft = false
 - 😄 fun:
   - 📚 [LibraryThing](https://www.librarything.com/profile/christopher.hicks) is my card catalog for books.
   - 📘 [Take my books on BookMooch](http://bookmooch.com/bio/chicks) please.
-  - 🎼 [Spotify](https://open.spotify.com/user/chicks_net) is my music source.
+  - 🎼 [My music listening habits](../intro/music/) have their own page.
 - 💵 refer:
   - 🚙 [Lyft](https://www.lyft.com/i/CHRISTOPHE985315) will give you some deal on your ride.
   - 🏛 [Empower Personal Capital](https://empowerreferral.link/chicks)
