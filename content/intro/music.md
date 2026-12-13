@@ -35,7 +35,7 @@ My Spotify Wrapped 2026 had some amusing bits:
 - My listening **age is "33"**
 - I jumped between **299 genres** and **605 artists**
 - My sound status: **It's complicated**. "You're an anomaly in headphones, the 'mysterious type.'"
-  My listening swung between **80 moods**, "keeping everyone guessing."
+- My listening swung between **80 moods**, "keeping everyone guessing."
 - My listening place: **An attic with whatever just moved behind you**
 
 I like the metrics more than the "Taste Profile".  Too bad we only get to
