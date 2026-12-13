@@ -11,8 +11,15 @@
     </image>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 01 Feb 2026 02:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 -0700</lastBuildDate>
     <atom:link href="https://www.chicks.net/tags/creativity/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>My music tastes</title>
+      <link>https://www.chicks.net/intro/music/</link>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 -0700</pubDate>
+      <guid>https://www.chicks.net/intro/music/</guid>
+      <description>Talking about music with words is always a challenge.</description>
+    </item>
     <item>
       <title>Backing Into Parking Spaces</title>
       <link>https://www.chicks.net/posts/2026-02-01-backing-into-parking-spaces/</link>

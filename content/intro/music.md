@@ -1,11 +1,13 @@
 +++
 title = 'My music tastes'
+description = 'Talking about music with words is always a challenge.'
 date = 2026-12-12T00:00:00-07:00
 draft = false
+tags = ["creativity"]
 +++
 
 I've been searching for a while for some way to encapsulate my
-diverse musical tastes.  Here are a different attempts:
+diverse musical tastes.  Here are a few different attempts:
 
 - [Last.fm](https://www.last.fm/user/chicksnet) shows what I've been
   listening to recently.
@@ -17,7 +19,7 @@ It boggles my mind that Spotify doesn't let me share this on my
 [Spotify profile](https://open.spotify.com/user/chicks_net) by just
 checking a box, but I smuggled this out of their walled garden:
 
-> # Taste Profile
+> ### Taste Profile
 >
 > Your musical taste ranges from alternative rock and offbeat indie to
 > danceable brass-led electronics and hip-hop. CAKE and Regina Spektor bring a
@@ -32,9 +34,9 @@ My Spotify Wrapped 2026 had some amusing bits:
 
 - My listening **age is "33"**
 - I jumped between **299 genres** and **605 artists**
-- My sound status: **It's complicated**. "You're an anomaly in headphones, the "mysterious type."
+- My sound status: **It's complicated**. "You're an anomaly in headphones, the 'mysterious type.'"
   My listening swung between **80 moods**, "keeping everyone guessing."
-- My listening place: **An attic with whatver just moved behind you**
+- My listening place: **An attic with whatever just moved behind you**
 
 I like the metrics more than the "Taste Profile".  Too bad we only get to
 see those once per year!
