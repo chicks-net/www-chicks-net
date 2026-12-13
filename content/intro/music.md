@@ -3,7 +3,7 @@ title = 'My music tastes'
 description = 'Talking about music with words is always a challenge.'
 date = 2026-12-12T00:00:00-07:00
 draft = false
-tags = ["creativity"]
+tags = ["creativity", "music"]
 +++
 
 I've been searching for a while for some way to encapsulate my
