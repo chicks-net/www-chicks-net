@@ -21,6 +21,7 @@
 #
 # Takes are numbered, so a new clip never overwrites an earlier one.
 #
+# Runs under bash 3.2 (the macOS system bash) and later.
 # Requires: awk. exiftool is optional (the GPS check reads "unchecked"
 # without it).
 
@@ -47,7 +48,8 @@ list="$dir/shot-list.md"
 
 # "clip 3", "c3" and "C03" name a manifest clip; "shot 3", "#3" and a bare
 # number name an edit row, which is what the document calls a shot.
-key=${target,,}
+# tr rather than ${target,,}: macOS ships bash 3.2, which lacks that syntax.
+key=$(LC_ALL=C tr '[:upper:]' '[:lower:]' <<<"$target")
 case $key in
     'clip '* | c[0-9]*) mode=clip ;;
     *) mode=row ;;
@@ -74,7 +76,8 @@ out=$(LC_ALL=C awk -v mode="$mode" -v key="$key" '
         sub(/-+$/, "", s)
         return s
     }
-    function fail(msg) { print "shot-info.sh: " msg > "/dev/stderr"; exit 1 }
+    # A failed parse must not fall through to END, which would still print.
+    function fail(msg) { print "shot-info.sh: " msg > "/dev/stderr"; failed = 1; exit 1 }
 
     # Inside a prompt block every line is copied verbatim until the fence.
     in_prompt {
@@ -91,6 +94,8 @@ out=$(LC_ALL=C awk -v mode="$mode" -v key="$key" '
             row_asset[r] = trim(f[8])
             row_time[r] = trim(f[3])
             row_dur[r] = trim(f[4])
+            if (row_dur[r] !~ /^[0-9]+(\.[0-9]+)?s$/)
+                fail("cannot read the duration of shot " r ": " row_dur[r])
             if (match(row_asset[r], /^C[0-9][0-9]/)) row_clip[r] = substr(row_asset[r], 1, 3)
         }
         next
@@ -120,11 +125,15 @@ out=$(LC_ALL=C awk -v mode="$mode" -v key="$key" '
         next
     }
 
-    # The fallback sentence of a P3 clip may wrap over more than one line.
-    cur != "" && (pending || /^Falls back/) {
+    # The fallback sentence of a P3 clip may follow another sentence on its
+    # line and may wrap over more than one line. fb starts fresh each time.
+    cur != "" && (pending || index($0, "Falls back")) {
         if ($0 ~ /^```/) { pending = 0; next }
+        if (!pending) { fb = ""; $0 = substr($0, index($0, "Falls back")) }
         fb = fb (pending ? " " : "") $0
-        if (p = index(fb, ".")) { fallback[cur] = substr(fb, 1, p - 1); pending = 0 }
+        # A sentence ends at a period followed by a space or the end, so a
+        # number such as 2.0 inside it does not cut it short.
+        if (match(fb, /\.( |$)/)) { fallback[cur] = substr(fb, 1, RSTART - 1); pending = 0 }
         else pending = 1
         next
     }
@@ -132,6 +141,7 @@ out=$(LC_ALL=C awk -v mode="$mode" -v key="$key" '
     cur != "" && !got_prompt && /^```text[ \t]*$/ { in_prompt = 1; next }
 
     END {
+        if (failed) exit 1
         id = ""; row = ""; asset = ""
         if (mode == "clip") {
             id = "C" sprintf("%02d", key + 0)
@@ -153,9 +163,20 @@ out=$(LC_ALL=C awk -v mode="$mode" -v key="$key" '
         if (!(id in tier)) fail("no tier line for " id " in the manifest")
         if (prompt[id] == "") fail("no prompt block for " id)
 
-        sum = 0
+        # Screen time comes from the rows that cut this clip as their asset.
+        sum = 0; n_rows = 0
         for (r in row_clip)
-            if (row_clip[r] == id) sum += substr(row_dur[r], 1, length(row_dur[r]) - 1) + 0
+            if (row_clip[r] == id) {
+                sum += substr(row_dur[r], 1, length(row_dur[r]) - 1) + 0
+                n_rows++
+            }
+        if (n_rows == 0) fail("no shot row is cut from " id)
+        # The manifest line lists the shots a clip serves, which can include
+        # a fallback use; say so when the two counts disagree.
+        if (split(shots[id], meta_rows, ", ") != n_rows)
+            print "shot-info.sh: note: the manifest lists shots " shots[id] \
+                " for " id ", but the Shot List cuts it from " n_rows \
+                " row(s); the rest may be fallbacks" > "/dev/stderr"
 
         print "base=" id "-" slugof[id]
         print "generate=yes"

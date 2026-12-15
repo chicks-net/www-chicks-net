@@ -30,7 +30,8 @@ same clip.
   The only files this skill writes are clips, the ledger, and (rarely) a
   prompt sidecar.
 - This skill depends on the Spiral connection (`discover`, `inspect`,
-  `upload_file`, `estimate_cost`, `run`, `get_run`). If Spiral is not
+  `upload_file`, `estimate_cost`, `run`, `get_run`). OpenCode reaches them as
+  `tools.spiral.<name>` inside its code execution tool. If Spiral is not
   available, say so and stop; don't improvise another video source.
 - Clips stay outside the blog repo. Don't commit them, and don't run
   `just pr` unless asked.
@@ -61,7 +62,7 @@ in post. Say which and stop.
 
 ## 2. Choose the pass
 
-| Request | Model (provider `fal`) | Resolution | 5 s price |
+| Request | Model (provider `fal`) | Resolution | 5 s price (December 2026) |
 | --- | --- | --- | --- |
 | A draft, the default | `bytedance/seedance-2.0/fast/reference-to-video`, or `…/fast/text-to-video` with no anchor | 720p | about $0.79 |
 | A draft at `480p` | the same models | 480p | about $0.37 |
@@ -96,11 +97,13 @@ the rest. If a model is gone or deprecated, pick the closest active Seedance
 ## 3. Upload the anchor
 
 Skip this step when `anchor` is `none`. An anchor leaves the house when it is
-uploaded, so `gps` must be `clean`. If it reads `FOUND`, upload a copy with the
-location data removed and leave the original alone:
+uploaded, so it must carry no location data: `gps` has to read `clean`. If it
+reads `FOUND`, upload a copy with the location data removed and leave the
+original alone. If it reads `unchecked`, the check could not run, so stop and
+ask before uploading anything.
 
 ```bash
-exiftool -gps:all= -o "$TMPDIR/<anchor>" "<project folder>/<anchor>"
+exiftool -gps:all= -o "${TMPDIR:-/tmp}/<anchor>" "<project folder>/<anchor>"
 ```
 
 Call `upload_file` with the file's `filename`, `mime_type` (`image/png`),
@@ -112,9 +115,10 @@ upload is free and expires after 24 hours, so make it just before the run.
 
 Call `estimate_cost` with the provider, model and the exact input the run
 will send. The answer is a ceiling (`estimate.kind` is `maximum`, in
-`estimate.amount` USD), so quote it as "up to $X" and plan on paying it: in
-testing, three drafts each charged exactly their ceiling.
-`expected_duration_s` says how long Spiral expects the generation to take.
+`estimate.amount` USD), so quote it as "up to $X" and plan on paying it: when
+the skill was first tried, in December 2026, three drafts each charged
+exactly their ceiling. `expected_duration_s` says how long Spiral expects the
+generation to take.
 
 Show one pre-flight per run and wait for a yes:
 
@@ -133,9 +137,9 @@ each take's name and the total, and ask once.
 
 Call `run` with the provider, model and input, waiting 60 seconds. A video
 run usually answers that it is still going, so keep polling: `get_run` with
-the run id and `wait_seconds: 60`, until the run completes. The three test
-drafts took 2.5 to 4 minutes, although `expected_duration_s` predicted 8 to
-10, so treat that figure as the outside and not the norm.
+the run id and `wait_seconds: 60`, until the run completes. In December 2026,
+three drafts took 2.5 to 4 minutes, although `expected_duration_s` predicted
+8 to 10, so treat that figure as the outside and not the norm.
 
 Write the run id into the ledger (step 7) before doing anything else. If a
 response is uncertain, never call `run` again: the same input starts a
@@ -195,9 +199,9 @@ date  status  clip  pass  take  model  resolution  dur_s  anchor  est_usd  cost_
 `date` is the UTC date the run started and `est_usd` its ceiling. Append the
 row as `started` when the run begins, so the run id is on paper, and update
 it to `saved` with the run's actual cost (`cost.charged.amount`) when the
-clip is saved, or `failed` if not. `pass` is `fast` or `final`; `notes` holds
+clip is saved, or `failed` if not. `pass` is `fast` or `final`. `notes` holds
 anything that differs from the shot list, such as `480p` or a re-cast
-anchor.
+anchor; the file is tab-separated, so keep tabs and line breaks out of it.
 
 When a take's prompt was edited, save the edited text beside the clip as
 `<file>.prompt.txt`, so the take can be reproduced; the ledger notes it.
