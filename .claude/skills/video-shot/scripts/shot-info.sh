@@ -119,7 +119,8 @@ out=$(LC_ALL=C awk -v mode="$mode" -v key="$key" '
         split($0, m, dot)
         tier[cur] = trim(m[1])
         a = trim(m[2])
-        anchor[cur] = (a == "no anchor" ? "none" : substr(a, 8))
+        sub(/^anchor /, "", a)
+        anchor[cur] = (a == "no anchor" ? "none" : a)
         shots[cur] = trim(m[3])
         sub(/^shots? /, "", shots[cur])
         next
@@ -128,14 +129,19 @@ out=$(LC_ALL=C awk -v mode="$mode" -v key="$key" '
     # The fallback sentence of a P3 clip may follow another sentence on its
     # line and may wrap over more than one line. fb starts fresh each time.
     cur != "" && (pending || index($0, "Falls back")) {
-        if ($0 ~ /^```/) { pending = 0; next }
-        if (!pending) { fb = ""; $0 = substr($0, index($0, "Falls back")) }
-        fb = fb (pending ? " " : "") $0
-        # A sentence ends at a period followed by a space or the end, so a
-        # number such as 2.0 inside it does not cut it short.
-        if (match(fb, /\.( |$)/)) { fallback[cur] = substr(fb, 1, RSTART - 1); pending = 0 }
-        else pending = 1
-        next
+        if ($0 ~ /^```/) {
+            # A fence ends the search for a fallback sentence. The line falls
+            # through so the fence rule below can open the prompt.
+            pending = 0
+        } else {
+            if (!pending) { fb = ""; $0 = substr($0, index($0, "Falls back")) }
+            fb = fb (pending ? " " : "") $0
+            # A sentence ends at a period followed by a space or the end, so a
+            # number such as 2.0 inside it does not cut it short.
+            if (match(fb, /\.( |$)/)) { fallback[cur] = substr(fb, 1, RSTART - 1); pending = 0 }
+            else pending = 1
+            next
+        }
     }
 
     cur != "" && !got_prompt && /^```text[ \t]*$/ { in_prompt = 1; next }

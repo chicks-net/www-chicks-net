@@ -8,7 +8,7 @@ description: Generate one clip of a music video from its shot list with Spiral S
 Generate one clip of a music video from its shot list and save it to the
 project folder, ready for the edit. The project folder defaults to
 `~/Movies/orion7_without_me`; it holds `shot-list.md`, the anchor stills and
-the generated clips.
+the generated clips. The commands here assume macOS.
 
 The unit of generation is the **manifest clip** (`C01`–`C49`). One run makes
 one clip, and several numbered shots in the Shot List may be cut from that
