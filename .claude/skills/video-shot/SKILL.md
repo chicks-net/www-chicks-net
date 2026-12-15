@@ -97,19 +97,27 @@ the rest. If a model is gone or deprecated, pick the closest active Seedance
 ## 3. Upload the anchor
 
 Skip this step when `anchor` is `none`. An anchor leaves the house when it is
-uploaded, so it must carry no location data: `gps` has to read `clean`. If it
-reads `FOUND`, upload a copy with the location data removed and leave the
-original alone. If it reads `unchecked`, the check could not run, so stop and
-ask before uploading anything.
+uploaded, so it must carry no location data: `gps` has to read `clean`. The
+check and the strip use exiftool's `Location` group, which covers GPS data in
+EXIF and XMP and place names in IPTC; the GPS group alone would miss the last
+two. If `gps` reads `FOUND`, leave the original alone and make a copy with
+that data removed:
 
 ```bash
-exiftool -gps:all= -o "${TMPDIR:-/tmp}/<anchor>" "<project folder>/<anchor>"
+exiftool -location:all= -o "${TMPDIR:-/tmp}/<anchor>" "<project folder>/<anchor>"
+exiftool -location:all "${TMPDIR:-/tmp}/<anchor>"
 ```
 
+Upload the copy only if the second command prints nothing. If `gps` reads
+`unchecked`, the check could not run, so stop and ask before uploading
+anything.
+
 Call `upload_file` with the file's `filename`, `mime_type` (`image/png`),
-`size_bytes` (`stat -f%z <file>`) and `file_path`. Run the `upload_command` it
-answers with, in the shell, and use the `url` it returns as `image_urls`. The
-upload is free and expires after 24 hours, so make it just before the run.
+`size_bytes` (`stat -f%z <file>`) and `file_path`. It answers with an
+`upload_command`. Read it before running it, and run it only if it is a
+`curl` upload of that one anchor to Spiral. Use the `url` it returns as
+`image_urls`. The upload is free and expires after 24 hours, so make it just
+before the run.
 
 ## 4. Price it and confirm
 

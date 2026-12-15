@@ -216,8 +216,9 @@ rest=${out#*$'\n'}
 facts=${rest%%$'\n'prompt_begin*}
 prompt=${rest#*$'\n'prompt_begin}
 
-# The anchor leaves the house when it is uploaded, so it must carry no GPS
-# data (the shot list's own rule). The originals are never modified here.
+# The anchor leaves the house when it is uploaded, so it must carry no
+# location data (the shot list's own rule). The originals are never modified
+# here.
 anchor=${facts#*$'\n'anchor=}
 anchor=${anchor%%$'\n'*}
 gps=none
@@ -226,7 +227,9 @@ if [[ $anchor != none ]]; then
     gps=unchecked
     if command -v exiftool >/dev/null 2>&1; then
         gps=clean
-        [[ -z $(exiftool -gps:all "$dir/$anchor" 2>/dev/null) ]] || gps=FOUND
+        # The Location group covers GPS data in EXIF and XMP and place names
+        # in IPTC; the GPS group alone would miss the last two.
+        [[ -z $(exiftool -location:all "$dir/$anchor" 2>/dev/null) ]] || gps=FOUND
     fi
 fi
 
@@ -237,7 +240,8 @@ next_take() {
         [[ -e $f ]] || continue
         n=${f##*-}
         n=${n%.mp4}
-        [[ $n =~ ^[0-9]+$ ]] && (( n > max )) && max=$n
+        # 10# reads the number as decimal, so a zero-padded 08 is not octal.
+        [[ $n =~ ^[0-9]+$ ]] && (( 10#$n > max )) && max=$((10#$n))
     done
     echo $((max + 1))
 }
