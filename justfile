@@ -12,6 +12,7 @@ import? '.just/repo-toml.just'
 import? '.just/shellcheck.just'
 import? '.just/template-sync.just'
 import? '.just/utility.just'
+import? '.just/hooks.just'
 
 # list recipes (default works without naming it)
 [group('example')]
