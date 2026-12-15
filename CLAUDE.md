@@ -23,6 +23,7 @@ This is a Hugo-based static site for <https://www.chicks.net> built with the Pap
 - **Tag optimization**: Use the `post-tagger` Claude agent (in `.claude/agents/`) to review and optimize tags across posts for consistency and discoverability
 - **Monthly GitHub recap**: Use the `gh-recap` skill (in `.claude/skills/`) to draft a post summarizing a month of public GitHub activity — stats, releases, and notable PRs
 - **Cover images**: Use the `cover-image` skill (in `.claude/skills/`) to generate a post cover with Spiral — saves the raw image and prompt in `originals/`, converts to WebP beside the post, and wires up front matter
+- **Music video clips**: Use the `video-shot` skill (in `.claude/skills/`) to generate one clip of a music video from its shot list with Spiral — prices the run, saves it under `~/Movies/orion7_without_me/` as `C03-<slug>.fast-1.mp4`, and logs the cost to a ledger
 - **Remove GPS data**: `just gps_rm <image>` - Strips GPS metadata from images before publishing
 - **TSV to Markdown table**: `just tsv2md [file|-] [skip]` - Converts TSV (file or stdin) into a compact-style (MD060), markdownlint-clean table; `skip` drops leading lines before the header row. Pairs with `gog sheets get <id> '<Sheet>!A:G' --plain`
 
@@ -87,6 +88,7 @@ The project uses a streamlined git workflow with just commands:
 - **Custom Claude agent**: `post-tagger` agent for optimizing tags across posts (`.claude/agents/post-tagger.md`)
 - **Custom Claude skill**: `gh-recap` skill for monthly GitHub recap posts (`.claude/skills/gh-recap/`), also readable by OpenCode
 - **Custom Claude skill**: `cover-image` skill for Spiral-generated post covers (`.claude/skills/cover-image/`), also readable by OpenCode
+- **Custom Claude skill**: `video-shot` skill for Spiral-generated music video clips (`.claude/skills/video-shot/`), also readable by OpenCode
 - **Timezone handling**: Hugo builds use Pacific timezone (`TZ=America/Los_Angeles`) for consistent date rendering
 
 ## Key Files
@@ -100,6 +102,7 @@ The project uses a streamlined git workflow with just commands:
 - `.claude/agents/post-tagger.md` - Custom agent for tag optimization
 - `.claude/skills/gh-recap/` - Skill for monthly GitHub recap posts (SKILL.md + scripts + references)
 - `.claude/skills/cover-image/` - Skill for Spiral-generated post cover images
+- `.claude/skills/video-shot/` - Skill for Spiral-generated music video clips (SKILL.md + scripts)
 - `docs/repo-toml.cue` - CUE schema for `.repo.toml` validation
 - `.repo.toml` - Project metadata (validated by CUE via `just cue-verify`)
 
