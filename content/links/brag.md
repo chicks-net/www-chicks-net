@@ -42,6 +42,7 @@ draft = false
 - {{< scorecard owner="chicks-net" repo="www-chicks-net" >}}
 - {{< scorecard owner="chicks-net" repo="homebrew-freelawproject" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="megamap" codecov="true" >}}
+- {{< scorecard owner="chicks-net" repo="curses-clock" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="pixel_traffic_sikuli" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="aws-iam-rotate" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="check-s3-file-age" >}}
