@@ -54,6 +54,7 @@ draft = false
 - {{< scorecard owner="fini-net" repo="gh-amp" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="fini-infra" >}}
 - {{< scorecard owner="fini-net" repo="template-repo" codecov="true" >}}
+- {{< scorecard owner="fini-net" repo="www-fini-net" >}}
 - {{< scorecard owner="fini-net" repo="datadog-service-analyzer" >}}
 - {{< scorecard owner="fini-net" repo="macaw" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="fini-clock" >}}
