@@ -77,7 +77,7 @@ The project uses a streamlined git workflow with just commands:
   - `content/intro/` - Introduction content
   - `content/reference/` - Reference documentation organized by topic
 - **Just-based automation** with modular justfiles in `.just/` directory:
-  - `.just/gh-process.just` - Git/GitHub workflow automation (v12.4)
+  - `.just/gh-process.just` - Git/GitHub workflow automation
   - `.just/hugo.just` - Hugo build and server commands (builds with Pacific timezone)
   - `.just/pr-hook.just` - Pre-PR automation (runs `just hugo`)
   - `.just/utility.just` - Utility functions (hashtags, GPS removal, date formatting)
@@ -96,7 +96,7 @@ The project uses a streamlined git workflow with just commands:
 - `hugo.toml` - Hugo configuration with theme and site settings
 - `justfile` - Main automation commands, imports from `.just/`
 - `.just/hugo.just` - Hugo-specific commands
-- `.just/gh-process.just` - Git/GitHub workflow (v12.4)
+- `.just/gh-process.just` - Git/GitHub workflow
 - `go.mod` - Hugo module dependencies (primarily PaperMod theme)
 - `.markdownlint.yml` - Markdown linting rules
 - `.claude/agents/post-tagger.md` - Custom agent for tag optimization
