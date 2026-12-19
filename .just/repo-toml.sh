@@ -17,7 +17,7 @@ REPO_REPO_NAME=www-chicks-net
 # Feature flags (strings: "true" or "false")
 FLAG_CLAUDE=true
 FLAG_CLAUDE_REVIEW=true
-FLAG_COPILOT_REVIEW=true
+FLAG_COPILOT_REVIEW=false
 FLAG_STANDARD_RELEASE=true
 FLAG_ASCIINEMA_RECORD=false
 
