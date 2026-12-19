@@ -43,10 +43,15 @@ draft = false
 - {{< scorecard owner="chicks-net" repo="homebrew-freelawproject" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="megamap" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="curses-clock" codecov="true" >}}
+- {{< scorecard owner="chicks-net" repo="lego-business-card-holder" >}}
+- {{< scorecard owner="chicks-net" repo="mythical_person_month" >}}
 - {{< scorecard owner="chicks-net" repo="pixel_traffic_sikuli" codecov="true" >}}
+- {{< scorecard owner="chicks-net" repo="presentation-notes" >}}
+- {{< scorecard owner="chicks-net" repo="repo-summarizer" >}}
 - {{< scorecard owner="chicks-net" repo="aws-iam-rotate" codecov="true" >}}
 - {{< scorecard owner="chicks-net" repo="check-s3-file-age" >}}
 - {{< scorecard owner="chicks-net" repo="google-plus-posts-dumper" codecov="true" >}}
+- {{< scorecard owner="chicks-net" repo="word-cookies-cheater" >}}
 
 ### fini-net
 
@@ -60,7 +65,9 @@ draft = false
 - {{< scorecard owner="fini-net" repo="fini-clock" >}}
 - {{< scorecard owner="fini-net" repo="fini-coredns-example" codecov="true" >}}
 - {{< scorecard owner="fini-net" repo="chicks-bricks" codecov="true" >}}
+- {{< scorecard owner="fini-net" repo="fini-projects" >}}
 - {{< scorecard owner="fini-net" repo="quilt-shop-proximity" >}}
+- {{< scorecard owner="fini-net" repo="fini-domain-trust" >}}
 
 ### DNSControl
 
