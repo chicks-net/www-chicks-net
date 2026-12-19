@@ -63,7 +63,7 @@ jobs:
         run: pipx install "pyflakes==${PYFLAKES_VERSION}"
 
       # NOTE: the explicit version arg is required - the script at the pinned
-      # SHA (the v1.7.12 release commit) defaults to 1.7.11 (its default always
+      # SHA (a release commit) defaults to the previous release (its default always
       # lags the release). The URL is pinned to a commit SHA for immutability
       # (tags are mutable in theory); the script is version-agnostic, so this
       # SHA stays valid when ACTIONLINT_VERSION is bumped.
