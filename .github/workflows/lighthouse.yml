@@ -122,7 +122,7 @@ jobs:
         # Pinned to the commit a release tag points at; third-party actions
         # should not be trusted on a mutable floating tag. The trailing
         # comment names which release.
-        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # v13.9.0
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           # The URL to audit comes from the matrix (prefixed with the
           # static server origin); lighthouserc.json supplies
