@@ -32,7 +32,7 @@ stay clean.
 
 ## Verifying Releases
 
-Each tagged release (e.g. `v2026.10`) ships an asset bundle
+Each tagged release (e.g. `v2026.11`) ships an asset bundle
 (`www-chicks-net-<tag>.tar.gz` containing the rendered site from `public/` -
 the exact files deployed to <https://www.chicks.net>), a `checksums.txt` file,
 a cosign keyless signature (`.bundle`), an SBOM (`.sbom.json`), and an SLSA
@@ -50,15 +50,15 @@ fails with a download error, which is expected.
 ```bash
 # Defaults to the latest release; pass a tag to verify a specific one.
 just verify-release
-just verify-release v2026.10
+just verify-release v2026.11
 ```
 
 ### Verify the asset signature with cosign
 
 ```bash
-# Replace v2026.10 with the tag you want to verify. -f: fail on HTTP
+# Replace v2026.11 with the tag you want to verify. -f: fail on HTTP
 # errors instead of saving a 404 page as the asset.
-TAG="v2026.10"
+TAG="v2026.11"
 curl -fLO "https://github.com/chicks-net/www-chicks-net/releases/download/${TAG}/www-chicks-net-${TAG}.tar.gz"
 curl -fLO "https://github.com/chicks-net/www-chicks-net/releases/download/${TAG}/www-chicks-net-${TAG}.tar.gz.bundle"
 
@@ -72,7 +72,7 @@ cosign verify-blob \
 ### Verify SLSA build provenance
 
 ```bash
-TAG="v2026.10"
+TAG="v2026.11"
 curl -fLO "https://github.com/chicks-net/www-chicks-net/releases/download/${TAG}/www-chicks-net-${TAG}.tar.gz"
 curl -fLO "https://github.com/chicks-net/www-chicks-net/releases/download/${TAG}/multiple.intoto.jsonl"
 
@@ -86,9 +86,9 @@ slsa-verifier verify-artifact \
 ### Verify the GitHub-native attestation
 
 ```bash
-# Replace v2026.10 with the tag you want to verify. -f: fail on HTTP
+# Replace v2026.11 with the tag you want to verify. -f: fail on HTTP
 # errors instead of saving a 404 page as the asset.
-TAG="v2026.10"
+TAG="v2026.11"
 curl -fLO "https://github.com/chicks-net/www-chicks-net/releases/download/${TAG}/www-chicks-net-${TAG}.tar.gz"
 curl -fLO "https://github.com/chicks-net/www-chicks-net/releases/download/${TAG}/checksums.txt"
 
@@ -135,6 +135,22 @@ Please do **not** open a public issue for security concerns. Instead, email me
 privately at <chicks.net@gmail.com>.
 I'll acknowledge reports within 72 hours and aim to address verified issues on
 the latest `main` branch as time permits.
+
+### What happens after you report
+
+1. **Acknowledge**: within 72 hours, I'll confirm I got the report.
+2. **Assess**: I'll reproduce the problem and decide whether it's in scope
+   (see [Scope](#scope)). If it belongs to Hugo, PaperMod, or another
+   upstream project, I'll say so and help get it to the right place.
+3. **Fix**: verified issues get fixed on `main` and deployed. Anything that
+   exposes a secret, such as a leaked token, gets the secret revoked
+   immediately, before the cleanup.
+4. **Disclose**: once the fix is live, I'll describe the problem in the
+   pull request or a GitHub security advisory and credit the reporter by
+   name or handle, unless they'd rather stay anonymous.
+
+For more on what this site does and doesn't defend against, see the
+[architecture and assurance case](../docs/SECURITY_DESIGN.md).
 
 ## Supported Versions
 
