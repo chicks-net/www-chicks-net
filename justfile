@@ -68,7 +68,7 @@ check_images:
     fi
 
 # Verify a release's cosign signature, SLSA provenance, and GitHub attestations (defaults to latest)
-# Usage: just verify-release [v2026.10]
+# Usage: just verify-release [v2026.11]
 # The default resolves the latest non-prerelease release (gh release view
 # skips prereleases), so verifying a throwaway -rc tag requires passing it
 # explicitly.

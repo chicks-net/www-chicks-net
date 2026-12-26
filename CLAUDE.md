@@ -47,7 +47,7 @@ The project uses a streamlined git workflow with just commands:
   bundles the rendered site (`public/`), signs it with cosign (keyless, via
   GitHub OIDC), and attaches the bundle, checksums, SBOM, and SLSA provenance
   to the release
-- **Verify release**: `just verify-release [v2026.10]` - Verifies a release's
+- **Verify release**: `just verify-release [v2026.11]` - Verifies a release's
   cosign signature, SLSA provenance, GitHub attestations, and checksums
   (defaults to latest tag; see [SECURITY.md](.github/SECURITY.md) for manual
   verification steps)
@@ -104,6 +104,13 @@ The project uses a streamlined git workflow with just commands:
 - `.claude/skills/cover-image/` - Skill for Spiral-generated post cover images
 - `.claude/skills/video-shot/` - Skill for Spiral-generated music video clips (SKILL.md + scripts)
 - `docs/repo-toml.cue` - CUE schema for `.repo.toml` validation
+- `docs/openssf-badge-passing.md`, `docs/openssf-badge-silver.md` - Copy-paste
+  companions for the OpenSSF Best Practices badge form; update them in the same
+  PR when workflows, SECURITY.md, or governance change
+- `docs/GOVERNANCE.md`, `docs/ROADMAP.md`, `docs/SECURITY_DESIGN.md` -
+  Governance, roadmap, and architecture/assurance case cited by the badge guides
+- `.github/CONTRIBUTING.md`, `.github/SUPPORT.md` - Contribution requirements,
+  coding standards, testing policy, and support channels
 - `.repo.toml` - Project metadata (validated by CUE via `just cue-verify`)
 
 ## Image Files

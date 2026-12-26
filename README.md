@@ -1,6 +1,9 @@
 # www-chicks-net
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chicks-net/www-chicks-net/badge)](https://scorecard.dev/viewer/?uri=github.com/chicks-net/www-chicks-net)
+<!-- After registering at bestpractices.dev, replace NNNNN and uncomment (see docs/openssf-badge-passing.md):
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/NNNNN/badge)](https://www.bestpractices.dev/projects/NNNNN)
+-->
 [![GitHub commits](https://badgen.net/github/commits/chicks-net/www-chicks-net)](https://GitHub.com/chicks-net/www-chicks-net/commit/)
 [![GitHub latest commit](https://badgen.net/github/last-commit/chicks-net/www-chicks-net)](https://GitHub.com/chicks-net/www-chicks-net/commit/)
 [![GitHub go.mod Go version of a Go module](https://img.shields.io/github/go-mod/go-version/chicks-net/www-chicks-net.svg)](https://github.com/chicks-net/www-chicks-net)
@@ -26,6 +29,14 @@ expectations for contributors.  I would guess the chances of collaboration on
 this repo are so small as to be unmeasurable, but this is a trivial compliance
 thing to check off and I'm trying to get all of my repos closer to best
 practices.
+
+## Contributing
+
+The odds of anyone else contributing here are small, but the paperwork is
+in place anyway: see [CONTRIBUTING.md](.github/CONTRIBUTING.md) for how,
+[SUPPORT.md](.github/SUPPORT.md) for where to ask questions, and
+[GOVERNANCE.md](docs/GOVERNANCE.md) for who decides (it's me). Security
+reports go through [SECURITY.md](.github/SECURITY.md).
 
 ## License
 
